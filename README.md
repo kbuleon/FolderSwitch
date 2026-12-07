@@ -80,7 +80,8 @@ The settings, with seven themes in light and dark:
   From Firefox, Chrome or Edge, « Current URL » adds the page you are reading.
 - **Icons that speak.** Tabs and groups get an emoji from their name (« Finance » gets a banknote, « Photos » a
   camera), or the one you pick. Files show their Windows icon, and sites their own icon.
-- **Seven themes**, each in light and dark, or following Windows.
+- **Seven themes**, each in light and dark, or following Windows. The whole window can be zoomed, from 100% to
+  150%, in the settings.
 - **Nine languages**: English, French, German, Spanish, Italian, Dutch, Polish, and Portuguese of Brazil and of
   Portugal.
 - **Your configuration is safe**: backed up automatically, and exported or imported in one click.

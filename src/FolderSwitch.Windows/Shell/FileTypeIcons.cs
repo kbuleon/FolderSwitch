@@ -14,7 +14,7 @@ using Windows.Win32.UI.WindowsAndMessaging;
 namespace FolderSwitch.Windows.Shell;
 
 /// <summary>
-/// The small icon Windows associates with a file extension (<c>SHGetFileInfo</c>), as pixels.
+/// The icon Windows associates with a file extension (<c>SHGetFileInfo</c>), small or large, as pixels.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -24,8 +24,9 @@ namespace FolderSwitch.Windows.Shell;
 /// </para>
 /// <para>
 /// <b>Threads.</b> Any thread; the shell is called on a single-threaded apartment thread owned by this object, which the
-/// caller waits for at most <see cref="Timeout"/>. One answer is kept per extension in lower case, a failure included
-/// (nothing is asked twice, so an extension whose icon handler hangs costs one wait). Nothing is thrown.
+/// caller waits for at most <see cref="Timeout"/>. One answer is kept per extension in lower case and size, a failure
+/// included (nothing is asked twice, so an extension whose icon handler hangs costs one wait per size). Nothing is
+/// thrown.
 /// </para>
 /// </remarks>
 public sealed class FileTypeIcons : IFileTypeIcons, IDisposable
@@ -35,19 +36,19 @@ public sealed class FileTypeIcons : IFileTypeIcons, IDisposable
 
     private const int MaxExtensionLength = 64;
 
-    private readonly ConcurrentDictionary<string, Lazy<IconPixels?>> _icons = new();
+    private readonly ConcurrentDictionary<(string Extension, IconSize Size), Lazy<IconPixels?>> _icons = new();
     private readonly StaWorker _worker = new("FolderSwitch file type icons");
 
     /// <inheritdoc/>
-    public IconPixels? SmallIconFor(string extension)
+    public IconPixels? IconFor(string extension, IconSize size)
     {
-        if (!IsExtension(extension))
+        if (!IsExtension(extension) || !Enum.IsDefined(size))
         {
             return null;
         }
 
-        var key = extension.ToLowerInvariant();
-        return _icons.GetOrAdd(key, k => new Lazy<IconPixels?>(() => Read(k))).Value;
+        var key = (extension.ToLowerInvariant(), size);
+        return _icons.GetOrAdd(key, k => new Lazy<IconPixels?>(() => Read(k.Extension, k.Size))).Value;
     }
 
     /// <summary>Stops the shell thread; what is kept stays available.</summary>
@@ -58,11 +59,14 @@ public sealed class FileTypeIcons : IFileTypeIcons, IDisposable
         && extension[0] == '.'
         && extension.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
 
-    private IconPixels? Read(string extension)
+    /// <summary>The flag that asks the shell for an icon of <paramref name="size"/>, with <c>SHGFI_ICON</c>.</summary>
+    private static uint SizeFlag(IconSize size) => size == IconSize.Large ? ShellNative.ShgfiLargeIcon : ShellNative.ShgfiSmallIcon;
+
+    private IconPixels? Read(string extension, IconSize size)
     {
         try
         {
-            return _worker.TryRun(() => ReadOnShellThread("x" + extension), Timeout, out var pixels) ? pixels : null;
+            return _worker.TryRun(() => ReadOnShellThread("x" + extension, size), Timeout, out var pixels) ? pixels : null;
         }
         catch (Exception)
         {
@@ -71,7 +75,7 @@ public sealed class FileTypeIcons : IFileTypeIcons, IDisposable
         }
     }
 
-    private static IconPixels? ReadOnShellThread(string dummyName)
+    private static IconPixels? ReadOnShellThread(string dummyName, IconSize size)
     {
         try
         {
@@ -81,7 +85,7 @@ public sealed class FileTypeIcons : IFileTypeIcons, IDisposable
                 ShellNative.FileAttributeNormal,
                 ref info,
                 (uint)Marshal.SizeOf<ShFileInfo>(),
-                ShellNative.ShgfiUseFileAttributes | ShellNative.ShgfiIcon | ShellNative.ShgfiSmallIcon);
+                ShellNative.ShgfiUseFileAttributes | ShellNative.ShgfiIcon | SizeFlag(size));
             if (result == 0 || info.hIcon == 0)
             {
                 return null;

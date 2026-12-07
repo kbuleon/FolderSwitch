@@ -27,7 +27,8 @@ namespace FolderSwitch.App.Views;
 /// <para>
 /// <b>Coordinates.</b> The width follows the mouse in screen coordinates: while the column grows, the window keeps its
 /// horizontal center (spec 5.2) and so moves under the mouse, which a position taken from the column itself would
-/// feed back into the width.
+/// feed back into the width. They are brought back to the column's own units, those of the stored widths: a zoomed
+/// window draws them larger (<see cref="WindowZoom"/>), and the mouse moves further for the same width.
 /// </para>
 /// </remarks>
 public partial class ColumnResizeGrip : UserControl
@@ -137,10 +138,10 @@ public partial class ColumnResizeGrip : UserControl
         }
     }
 
-    /// <summary>The mouse's horizontal position on the screen, in DIPs.</summary>
+    /// <summary>The mouse's horizontal position on the screen, in the grip's own units (DIPs, divided by the zoom).</summary>
     private double ScreenX(MouseEventArgs e)
     {
-        var scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+        var scale = VisualTreeHelper.GetDpi(this).DpiScaleX * WindowZoom.ScaleOf(this);
         return PointToScreen(e.GetPosition(this)).X / scale;
     }
 }

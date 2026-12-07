@@ -6,7 +6,8 @@
 <!--
     The settings window (spec 5.4), bound to SettingsViewModel, shown by MainView over the whole window on a dimmed
     backdrop: its title and ✕ at the top, the categories on the left, the page of the chosen one on the right. General:
-    the language (native names), starting with Windows, the update check (greyed out without one) and the version.
+    the language (native names), starting with Windows, the board (default column width, paths of items), the zoom of
+    the window, the update check (greyed out without one) and the version.
     Shortcut: the editor, then « Apply », greyed out while the combination shown is the one in effect, which a green note
     says. Appearance: the appearance menu (AppearanceMenu). Configuration: export and import. Every change takes effect
     at once; the pages keep one size, so that changing category does not resize the window, and scroll when the screen
@@ -141,6 +142,29 @@
                     <CheckBox Style="{StaticResource Fs.CheckBox}" Margin="0,12,0,0" IsChecked="{Binding Appearance.ShowItemPaths, ElementName=Root, Mode=TwoWay}">
                         <TextBlock Text="{Binding Texts[Settings.ShowItemPaths], ElementName=Root}" TextWrapping="Wrap" />
                     </CheckBox>
+
+                    <!-- The zoom of the whole window: one segment per level, the current one selected; a click applies it. -->
+                    <TextBlock Style="{StaticResource Fs.MenuLabel}" Margin="0,20,0,5" Text="{Binding Texts[Settings.ZoomSection], ElementName=Root, Converter={StaticResource Fs.UpperCase}}" />
+                    <Border Background="{DynamicResource Fs.SegmentTrack}" CornerRadius="8" Padding="3">
+                        <ItemsControl ItemsSource="{Binding ZoomChoices, ElementName=Root}" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource Fs.SegmentButton}"
+                                            Margin="1,0"
+                                            Click="OnZoomClick"
+                                            local:Selection.IsSelected="{Binding IsSelected}"
+                                            AutomationProperties.Name="{Binding Label}">
+                                        <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
 
                     <TextBlock Style="{StaticResource Fs.MenuLabel}" Margin="0,20,0,5" Text="{Binding Texts[Settings.UpdatesSection], ElementName=Root, Converter={StaticResource Fs.UpperCase}}" />
                     <TextBlock Margin="0,0,0,8" FontSize="12.2" Foreground="{DynamicResource Fs.MenuMuted}">

@@ -83,7 +83,8 @@ De instellingen, met zeven thema's in licht en donker:
   geselecteerde bestand toe. Vanuit Firefox, Chrome of Edge voegt ‘Huidige URL’ de pagina toe die u leest.
 - **Pictogrammen die spreken.** Tabbladen en groepen krijgen een emoji op basis van hun naam (‘Financiën’ krijgt een
   bankbiljet, ‘Foto's’ een camera), of die u zelf kiest. Bestanden tonen hun Windows-pictogram en websites hun eigen.
-- **Zeven thema's**, elk in licht en donker, of in de stijl van Windows.
+- **Zeven thema's**, elk in licht en donker, of in de stijl van Windows. Het hele venster kan in de instellingen
+  worden vergroot, van 100% tot 150%.
 - **Negen talen**: Engels, Frans, Duits, Spaans, Italiaans, Nederlands, Pools en Portugees van Brazilië en van
   Portugal.
 - **Uw configuratie is veilig**: automatisch een back-up gemaakt, en met één klik geëxporteerd of geïmporteerd.

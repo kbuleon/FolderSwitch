@@ -133,6 +133,8 @@
   "Settings.BoardSection": "Bord",
   "Settings.DefaultColumnWidth": "Standaardbreedte van kolommen",
   "Settings.ShowItemPaths": "Pad van items weergeven",
+  "Settings.ZoomSection": "Zoom",
+  "Settings.ZoomLevel": "{0}%",
   "Color.blue": "Blauw",
   "Color.cyan": "Cyaan",
   "Color.green": "Groen",

@@ -84,7 +84,8 @@ As configurações, com sete temas em claro e escuro:
   página que você está lendo.
 - **Ícones que falam.** Guias e grupos ganham um emoji a partir do nome (“Finanças” ganha uma nota de dinheiro, “Fotos”
   uma câmera), ou o que você escolher. Os arquivos mostram o ícone deles no Windows, e os sites, o seu próprio.
-- **Sete temas**, cada um em claro e escuro, ou acompanhando o Windows.
+- **Sete temas**, cada um em claro e escuro, ou acompanhando o Windows. A janela inteira pode ser ampliada, de
+  100% a 150%, nas configurações.
 - **Nove idiomas**: inglês, francês, alemão, espanhol, italiano, holandês, polonês e português do Brasil e de Portugal.
 - **Sua configuração está segura**: com backup automático, exportada ou importada com um clique.
 - **Se atualiza sozinho**: o FolderSwitch verifica uma vez por dia se há uma nova versão e oferece para instalá-la. Isso

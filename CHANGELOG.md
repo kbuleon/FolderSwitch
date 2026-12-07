@@ -3,6 +3,11 @@ This file is maintained by the agent: one section per version, the newest first,
 
 ------
 
+## 1.14.1 — Zoom the whole window
+<sub>2026-12-07 · FOS-0020</sub>
+
+Settings › General has a « Zoom » section: 100 %, 110 %, 125 % or 150 %, applied and saved at once, and an imported configuration applies its own. Everything of the main window is drawn larger: title bar, tabs, board, the settings and About windows, the menus, the icon picker, the palette and the tooltips, and so are FolderSwitch's own boxes (messages, web address, update offer). The window grows with it within the work area, and the board scrolls beyond it as before. Column widths keep their stored values (a 220 column is drawn wider) and the resize grip works in the same units. Above 100 %, a file shows the shell's large icon, drawn smaller, so that it stays sharp. The first-run wizard and the notification-area icon and its menu are not zoomed. New optional `zoom` in `appearance` (absent means 100; any other number is brought to the nearest level). Nine languages.
+
 ## 1.14.0 — Hide the grey path of items
 <sub>2026-12-07 · FOS-0020</sub>
 

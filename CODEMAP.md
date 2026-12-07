@@ -39,7 +39,7 @@ The domain, with no dependency on Windows, WPF or packages.
 
 - `AppConfig` — root: schema version, settings, appearance, tabs.
 - `Settings` — language, shortcut, start with Windows, automatic update check, first-run flag, active tab id.
-- `Appearance` — mode, theme key, background per `theme:variant`, group corner radius, default column width (220), whether item paths are shown (on).
+- `Appearance` — mode, theme key, background per `theme:variant`, group corner radius, default column width (220), whether item paths are shown (on), the zoom of the window in percent (100).
 - `Tab`, `Column`, `Group`, `Item` — the board tree; ids are GUIDs; a column always has a width once loaded (absent or `null` only in files of versions before 1.12.0); an item has a path, a special-folder key or a web address (`url`), or is a separator (a kind with no name, path or address); a tab and a group have an emoji `Icon` and `IconChosen` (chosen by hand, or automatic).
 - `Hotkey` — modifiers plus an optional virtual key (none: modifier-only).
 - `KeyModifiers` — flags Ctrl, Alt, Shift, Win.
@@ -75,7 +75,7 @@ The domain, with no dependency on Windows, WPF or packages.
 - `IShellLauncher` — open a file, or a site address (`http`, `https`, `ftp`, `file`), with the shell.
 - `IBrowserAddressReader` — one bounded attempt to read the address and title of the page a browser window shows.
 - `IFavicons` — a site's favicon: the cached file (disk only) and the retrieval (network).
-- `IFileTypeIcons` — the small icon Windows gives a file extension, as pixels (`IconPixels`).
+- `IFileTypeIcons` — the small or large icon (`IconSize`) Windows gives a file extension, as pixels (`IconPixels`).
 - `IForegroundActivator` — bring a window to the foreground; whether the foreground window is one of this process.
 - `ISystemInfo` — Windows generation, display language, dark-mode flag and its change event.
 - `IAutostart` — start with Windows.
@@ -104,6 +104,7 @@ The domain, with no dependency on Windows, WPF or packages.
 ### Layout/
 
 - `ColumnWidths` — column width limits (150–520, step 10), the default width (220) and `Clamp` (nearest step, within the limits).
+- `ZoomLevels` — the zoom levels of the window (100, 110, 125, 150 %), the default (100), `Nearest` (a tie goes to the lower level) and the size of the shell's icons a zoom needs (`IconSizeAt`: large above 100 %).
 - `WindowPlacement` — centering on a work area, re-anchoring (keep top edge and horizontal centre), fitting a dropped window back inside and clamping to a work area, in DIPs.
 - `SizeD`, `RectD` — size and rectangle in DIPs.
 
@@ -114,7 +115,7 @@ The domain, with no dependency on Windows, WPF or packages.
 
 ### Persistence/
 
-- `ConfigSerializer` — JSON read and write; strict structure, tolerant content (normalisation, an `url` item without a valid site address dropped, a separator stripped of any name or target, an icon that is not an emoji dropped, a column without width given the default width, widths clamped); schema version check (current: 3, versions 1 and 2 read as is; a separator is written with `id` and `kind` only); the `icon` property written as is, not escaped.
+- `ConfigSerializer` — JSON read and write; strict structure, tolerant content (normalisation, an `url` item without a valid site address dropped, a separator stripped of any name or target, an icon that is not an emoji dropped, a column without width given the default width, widths clamped, the zoom brought to its nearest level); schema version check (current: 3, versions 1 and 2 read as is; a separator is written with `id` and `kind` only); the `icon` property written as is, not escaped.
 - `ConfigStore` — `config.json` in `%APPDATA%\FolderSwitch`: atomic, flushed save, load with repair, rolling backups, atomic export, import.
 - `LoadResult`, `LoadOutcome` — how a load ended (loaded, created, restored from backup, reset).
 - `DefaultConfigs`, `StartContent` — the first-run configuration (sample tab or empty tab); its names are given their automatic icons.
@@ -179,7 +180,7 @@ View models and the UI-facing ports. Depends on Core and CommunityToolkit.Mvvm.
 - `RenamableViewModel` — base of the three nameable objects (tab, group, item).
 - `InsertionSlot` — converts a drop slot into the index the model expects.
 - `SpecialFolderState` — one entry of the Add menu's special folders (name, already present).
-- `AppearanceViewModel` — mode, theme, background, corners, default column width, whether item paths are shown; resolves the effective variant (live Windows mode) and raises `AppearanceChanged`.
+- `AppearanceViewModel` — mode, theme, background, corners, default column width, whether item paths are shown, the zoom; resolves the effective variant (live Windows mode) and raises `AppearanceChanged`.
 - `AppearanceChangedEventArgs` — the new tokens and radius.
 - `SettingsViewModel` — language, shortcut, start with Windows, export, import (`ConfigReplaced`), update check, automatic update check (`CheckForUpdatesAutomatically`, `AutomaticUpdatesChanged`).
 - `LanguageOption` — a selectable language.
@@ -212,7 +213,7 @@ Implements the Core ports against Win32, COM and the registry. `NativeMethods.tx
 - `ExplorerWindows`, `ExplorerBrowser`, `ShellLocation` — enumeration of open Explorer browsers through `IShellWindows`, their current folder with its shell name, and the file selected in the active tab (a shortcut's target; internal).
 - `ShellInterop.cs` — hand-declared shell COM interfaces and the `ShellNative` helpers (ID lists, parsing names, `ShellExecuteEx`).
 - `ShellLauncher` — `IShellLauncher`: opens files, locations and site addresses (`http`, `https`, `ftp`, `file` only) with `ShellExecuteEx` on an STA thread; a failed launch has shown the shell's own error.
-- `FileTypeIcons` — `IFileTypeIcons`: the icon of an extension from the shell's registry data, without touching a file (`SHGetFileInfo`), on its own STA thread, bounded, one answer kept per extension.
+- `FileTypeIcons` — `IFileTypeIcons`: the small or large icon of an extension from the shell's registry data, without touching a file (`SHGetFileInfo`), on its own STA thread, bounded, one answer kept per extension and size.
 - `ShellNamespace` — resolves displayed folder names back to a parsing name by walking the shell namespace.
 - `WindowInspector` — class, process and bounded descendant listing of a window without messaging it (internal).
 
@@ -263,7 +264,7 @@ The shell and composition root.
 ### Services/
 
 - `ConfigPersistence` — `IConfigPersistence` over `ConfigStore`: failures logged and reported once; read-only session mode.
-- `UserPrompts` — `IUserPrompts`: themed message boxes, Windows file and folder pickers (the file picker opens in the folder it is given), the web address prompt, update offer (never owned, on top, without taking focus, when the periodic check makes it); the box open now, for the shortcut; silent mode.
+- `UserPrompts` — `IUserPrompts`: themed message boxes (at the main window's zoom), Windows file and folder pickers (the file picker opens in the folder it is given), the web address prompt, update offer (never owned, on top, without taking focus, when the periodic check makes it); the box open now, for the shortcut; silent mode.
 
 ### Diagnostics/
 
@@ -291,17 +292,17 @@ The shell and composition root.
 
 ### Views/
 
-- `MainWindow` — the borderless resident window: frame, keyboard (Tab, Escape, F2), hide on close.
-- `MainView` — the window's content: title bar (with ⚙ and (?), and in Customize mode Ko-fi's button after the name, which opens the author's Ko-fi page, and a small toolbar left of « Done »: equalize widths, random colours), tab bar, the boards of every tab (the active one shown); flyout host; dialog layer (settings and About over a dimmed backdrop); rename focus handling.
+- `MainWindow` — the borderless resident window: frame, keyboard (Tab, Escape, F2), hide on close, a minimum width that grows with the zoom.
+- `MainView` — the window's content, drawn at the appearance's zoom: title bar (with ⚙ and (?), and in Customize mode Ko-fi's button after the name, which opens the author's Ko-fi page, and a small toolbar left of « Done »: equalize widths, random colours), tab bar, the boards of every tab (the active one shown); flyout host; dialog layer (settings and About over a dimmed backdrop); rename focus handling.
 - `TabBar`, `BoardView`, `ColumnView`, `GroupView`, `ItemView` — the board's views (the tab bar wraps, and shows the tab a drag rests on; a tab and a group header show their icon left of the name, or a discreet slot in Customize mode); Customize-mode gestures and drop targets.
 - `ColumnResizeGrip` — drag a column's width, double-click for the default width.
 - `AppearanceMenu` — the settings' Appearance page: mode, theme tiles, backgrounds, corners (with `ThemeTile`, `ModeChoice`, `BackgroundSwatch`, `RadiusChoice`).
 - `ThemePreview` — a theme's thumbnail drawn with the real catalog colours.
-- `SettingsView` — the settings window: categories (`SettingsPage`, `SettingsPageChoice`) and their pages (General: language, autostart, the default column width and the item-paths checkbox, updates and the automatic check, version; Shortcut; Appearance; Configuration: import/export).
+- `SettingsView` — the settings window: categories (`SettingsPage`, `SettingsPageChoice`) and their pages (General: language, autostart, the default column width and the item-paths checkbox, the zoom (`ZoomChoice`), updates and the automatic check, version; Shortcut; Appearance; Configuration: import/export).
 - `AboutView` — the About window: icon, name, version, description; the legal notices (copyright, license, no warranty) with links that open `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt` next to the executable.
 - `AddMenu` — the « Add ▾ » menu of a group: current folder or URL, file from current folder, selected file, folder, special folders, file, URL, separator, footer (with the `SpecialFolderEntry` record).
 - `UrlPromptView` — the content of the web address prompt (shown in a `PromptWindow`).
-- `ItemIcon.cs` — `ItemIcons`: the pictures of the items that do not come from the application (a file type's icon, a favicon), made off the UI thread and kept for the process.
+- `ItemIcon.cs` — `ItemIcons`: the pictures of the items that do not come from the application (a file type's icon, small or large, a favicon), made off the UI thread and kept for the process, one per extension and size; `ItemIcon` asks for the size its zoom needs and again when it changes.
 - `ItemMenu` — an item's right-click menu in normal use: open in File Explorer, open in a new tab (Ctrl+click); for a site, copy the address.
 - `EditMenu` — the right-click menu of a tab, a group's header or an item in Customize mode: rename (F2), and « Icon… » for a tab or a group; « Remove this separator » for a separator.
 - `IconPicker` — the icon picker (a flyout): filter, « Automatic » and « No icon », category row, grid of emojis built category by category (the first at once), tooltips with the names.
@@ -309,7 +310,7 @@ The shell and composition root.
 - `ColorPalettePopup` — the group colour palette.
 - `HotkeyEditor` — the shortcut editor control used by settings and wizard.
 - `WizardView`, `WizardWindow` — the first-run wizard's content and window.
-- `PromptView`, `PromptWindow` — the application's own themed message box.
+- `PromptView`, `PromptWindow` — the application's own themed message box, at the zoom it is given.
 - `Flyout` — one-at-a-time popup for the menus of Customize mode.
 - `InlineRename` — rename-in-place text box behaviour.
 - `ViewTexts` — the localizer as a binding source that follows language changes.
@@ -325,7 +326,8 @@ The shell and composition root.
 - `Layout/CollapsibleBox` — collapses its content to no height.
 - `Layout/ItemRowPanel` — icon, name, then path that yields room to the name (and takes none when collapsed).
 - `Layout/TitleRowPanel` — the left of the title bar: its last child (Ko-fi's button) never widens the window and is left out when it does not fit.
-- `Layout/TextRoom` — one device pixel of room for ellipsized text at fractional scales.
+- `Layout/TextRoom` — one device pixel of room for ellipsized text at fractional scales, in the element's own units (the display's scale and the zoom).
+- `Layout/WindowZoom` — the zoom of a window's content: one layout scale on its root, the zoom inherited by what is in it; a tooltip or a context menu takes the zoom of its target as it opens.
 - `Layout/RoundedClip`, `Layout/SpacingPanel` — rounded clipping; spaced stack panel.
 
 ## tools/FolderSwitch.IconBuilder (net10.0-windows)
@@ -364,7 +366,7 @@ xUnit, mirrors the Core folders.
 - `Editing/BoardEditorTests` — every board operation and refusal.
 - `Hotkeys/` — `HotkeyRulesTests`, `ModifierChordDetectorTests`, `VirtualKeysTests`.
 - `Icons/` — `IconWordsTests`, `IconTextTests`, `EmojiLibraryTests`, `IconFinderTests` (suggestion and filter), `SuggestionAcceptanceTests` (the names of a typical board, in French and English), `SynonymFileTests` and `EmojiDataFilesTests` (the shipped data files); helper `ShippedEmojiData`.
-- `Layout/` — `ColumnWidthsTests`, `WindowPlacementTests`.
+- `Layout/` — `ColumnWidthsTests`, `ZoomLevelsTests`, `WindowPlacementTests`.
 - `Localization/` — `LanguagesTests`, `LocalizerTests`, `StringFilesTests` (the shipped translation files: nine languages, key parity, placeholders, encoding).
 - `Model/` — `ItemNamingTests`, `ModelDefaultsTests`.
 - `Persistence/` — `ConfigSerializerTests`, `ConfigStoreTests`, `DefaultConfigsTests`; helpers `FakeTimeProvider`, `TempDirectory`, `TestConfigs`.
@@ -392,8 +394,10 @@ xUnit, the App's own decisions; no window shown, temporary folders only, run one
 - `UpdateFeedTests` — the feed address rule (only a GitHub repository address; the source it builds).
 - `EmojiGlyphsTests` — what the machine's emoji font is said to draw (the font's character map).
 - `ItemRowPanelTests` — a collapsed path takes no room in the item's row (STA thread, no window).
+- `WindowZoomTests` — the scale of a zoomed root, the zoom its content inherits, the device pixel of `TextRoom` and `ItemRowPanel` at the zoom and after a change, tooltips and context menus drawn at their target's zoom, opened through WPF's own steps up to `Opened` (STA thread, no window).
+- `ItemIconsTests` — one picture of a file type per extension and size.
 - `TitleRowPanelTests` — the title bar's last child: never asked for, shown when it fits whole (laid out on an STA thread, no window).
-- `MainViewBindingTests` — the Edit-mode « equalize » button's tooltip and accessible name show the default column width and follow it (a real `MainView` on an STA thread, no window).
+- `MainViewBindingTests` — the Edit-mode « equalize » button's tooltip and accessible name show the default column width and follow it, the view is drawn at the appearance's zoom and follows it, a box is drawn at the zoom it is given (a real `MainView` and `PromptWindow` on an STA thread, none shown).
 - `Support/` — `FakeTime`, `TempDirectory`, the assembly's no-parallelization setting.
 
 ## tests/FolderSwitch.Windows.IntegrationTests (net10.0-windows)
@@ -403,7 +407,7 @@ Real services on the real desktop session; every class is tagged `Category=Deskt
 - `BrowserAddressReaderTests` — reading the page of real Firefox, Chrome and Edge instances (throwaway profiles, local pages; a browser not installed skips its tests); `BrowserAddressReaderResolutionTests`, `DocumentGraceTrackerTests` — the resolution rule and the grace per window, without a browser.
 - `CallContextProviderTests` — context capture over real Explorer windows, dialogs, a browser and a message box.
 - `CallContextProviderSelectionTests` — the selected file read from real Explorer windows (file, folder, several items, nothing, `.zip`, shortcuts to a file, to a folder, to a missing file and damaged, Internet shortcut), and the read rules without a window (no window, window gone, overrun, disposed provider).
-- `FileTypeIconsTests` — the icon of a type, without a file, and the failure cases.
+- `FileTypeIconsTests` — the small and large icons of a type, without a file, kept per size, and the failure cases.
 - `ExplorerControllerTests` — navigation, new tab, new window, overruns.
 - `FileDialogNavigatorTests` — moving each kind of dialog, hung and slow dialogs, deferred OK.
 - `HotkeyServiceTests` — registration, capture, chord and mask key through the internal key seam; session changes.

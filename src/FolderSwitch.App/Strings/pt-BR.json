@@ -133,6 +133,8 @@
   "Settings.BoardSection": "Quadro",
   "Settings.DefaultColumnWidth": "Largura padrão das colunas",
   "Settings.ShowItemPaths": "Mostrar o caminho dos itens",
+  "Settings.ZoomSection": "Zoom",
+  "Settings.ZoomLevel": "{0}%",
   "Color.blue": "Azul",
   "Color.cyan": "Ciano",
   "Color.green": "Verde",

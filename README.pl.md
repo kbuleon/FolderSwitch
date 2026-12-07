@@ -83,7 +83,8 @@ Ustawienia, z siedmioma motywami w wersji jasnej i ciemnej:
   „Zaznaczony plik” dodaje zaznaczony plik. W Firefoksie, Chrome lub Edge „Bieżący URL” dodaje stronę, którą czytasz.
 - **Ikony, które mówią same za siebie.** Karty i grupy dostają emoji na podstawie nazwy („Finanse” dostają banknot,
   „Zdjęcia” aparat) albo to, które wybierzesz. Pliki pokazują swoją ikonę z Windows, a strony własną.
-- **Siedem motywów**, każdy w wersji jasnej i ciemnej lub zgodnie z Windows.
+- **Siedem motywów**, każdy w wersji jasnej i ciemnej lub zgodnie z Windows. Całe okno można powiększyć, od 100%
+  do 150%, w ustawieniach.
 - **Dziewięć języków**: angielski, francuski, niemiecki, hiszpański, włoski, niderlandzki, polski oraz portugalski
   brazylijski i europejski.
 - **Twoja konfiguracja jest bezpieczna**: automatycznie archiwizowana, eksportowana i importowana jednym kliknięciem.

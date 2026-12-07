@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Karl BULEON
 // Additional terms under GPLv3 section 7: see the License section of README.md.
 
+using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -422,6 +423,26 @@ public class StringFilesTests
             Assert.Contains("{0}", entries[key]);
             Assert.DoesNotContain("{1}", entries[key]);
         }
+    }
+
+    [Fact]
+    public void StringFiles_zoom_level_receives_the_percentage()
+    {
+        foreach (var entries in Files.Value.Values)
+        {
+            Assert.Contains("{0}", entries["Settings.ZoomLevel"]);
+            Assert.DoesNotContain("{1}", entries["Settings.ZoomLevel"]);
+            Assert.Contains("%", entries["Settings.ZoomLevel"]);
+        }
+    }
+
+    [Theory]
+    [InlineData("en", "125%")]
+    [InlineData("fr", "125 %")]
+    [InlineData("de", "125 %")]
+    public void StringFiles_zoom_level_is_written_as_the_language_writes_a_percentage(string code, string expected)
+    {
+        Assert.Equal(expected, string.Format(CultureInfo.InvariantCulture, Files.Value[code]["Settings.ZoomLevel"], 125));
     }
 
     [Fact]

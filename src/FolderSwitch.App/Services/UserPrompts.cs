@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Threading;
 using FolderSwitch.App.Diagnostics;
 using FolderSwitch.App.Views;
+using FolderSwitch.Core.Layout;
 using FolderSwitch.Core.Localization;
 using FolderSwitch.Presentation.Services;
 using FolderSwitch.Presentation.ViewModels;
@@ -21,7 +22,8 @@ namespace FolderSwitch.App.Services;
 /// <see cref="OpenFileDialog"/>, <see cref="SaveFileDialog"/>). Each is owned by the main window while it is visible,
 /// so that the focus goes back to it when the box closes; with the window hidden (a message at startup) it has no
 /// owner, nor has the update offer that FolderSwitch opens by itself (<see cref="OfferUpdate"/>). The global shortcut
-/// brings the box that is open forward (<see cref="OpenBox"/>).
+/// brings the box that is open forward (<see cref="OpenBox"/>). A box is drawn at the zoom of the main window, read as
+/// it opens.
 /// </summary>
 /// <remarks>
 /// UI thread only, except <see cref="ShowErrorLater"/>. Silent (a self-test): nothing is ever shown, every message is
@@ -34,6 +36,7 @@ internal sealed class UserPrompts : IUserPrompts
 
     private readonly Localizer _localizer;
     private readonly Func<Window?> _owner;
+    private readonly Func<int> _zoom;
     private readonly Dispatcher _dispatcher;
     private readonly bool _silent;
     private readonly List<PromptWindow> _boxes = [];
@@ -41,13 +44,17 @@ internal sealed class UserPrompts : IUserPrompts
 
     /// <param name="owner">The main window, once it exists.</param>
     /// <param name="silent">Never show anything (a self-test).</param>
-    public UserPrompts(Localizer localizer, Func<Window?> owner, bool silent)
+    /// <param name="zoom">
+    /// The zoom of the main window, in percent, once it exists; none (the first-run wizard, which is not zoomed): 100 %.
+    /// </param>
+    public UserPrompts(Localizer localizer, Func<Window?> owner, bool silent, Func<int>? zoom = null)
     {
         ArgumentNullException.ThrowIfNull(localizer);
         ArgumentNullException.ThrowIfNull(owner);
 
         _localizer = localizer;
         _owner = owner;
+        _zoom = zoom ?? (() => ZoomLevels.Default);
         _silent = silent;
         _dispatcher = Dispatcher.CurrentDispatcher;
     }
@@ -158,7 +165,7 @@ internal sealed class UserPrompts : IUserPrompts
 
         var viewModel = new UrlPromptViewModel(prefill ?? ReadClipboardText());
         var view = new UrlPromptView(viewModel, key => _localizer[key]);
-        return Run(() => Ask(new PromptWindow(view, VisibleOwner()))) ? viewModel.Result : null;
+        return Run(() => Ask(new PromptWindow(view, VisibleOwner(), _zoom()))) ? viewModel.Result : null;
     }
 
     /// <summary>The main window when it is on screen; otherwise no owner (a hidden owner would hide the box with it).</summary>
@@ -183,7 +190,7 @@ internal sealed class UserPrompts : IUserPrompts
         }
 
         var view = new PromptView(kind, message, key => _localizer[key], yesText, noText);
-        return Ask(new PromptWindow(view, automatic ? null : VisibleOwner(), onTop: automatic));
+        return Ask(new PromptWindow(view, automatic ? null : VisibleOwner(), _zoom(), onTop: automatic));
     }
 
     /// <summary>Shows <paramref name="box"/> until it is answered, as <see cref="OpenBox"/> meanwhile.</summary>

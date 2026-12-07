@@ -38,6 +38,9 @@ public sealed class ItemRowPanel : Panel
     private double _nameWidth;
     private double _secondaryWidth;
 
+    // The name's device pixel of room is one of the zoom: a change of zoom lays the row out again.
+    static ItemRowPanel() => TextRoom.FollowZoom(typeof(ItemRowPanel));
+
     /// <summary>Space between the icon and the name, and between the name and the secondary text.</summary>
     public double Spacing
     {

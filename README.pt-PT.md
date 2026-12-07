@@ -84,7 +84,8 @@ As definições, com sete temas em claro e escuro:
   página que está a ler.
 - **Ícones que falam por si.** Os separadores e os grupos recebem um emoji a partir do nome (“Finanças” recebe uma nota
   de banco, “Fotos” uma câmara), ou o que escolher. Os ficheiros mostram o respetivo ícone do Windows, e os sites o seu.
-- **Sete temas**, cada um em claro e escuro, ou a acompanhar o Windows.
+- **Sete temas**, cada um em claro e escuro, ou a acompanhar o Windows. A janela inteira pode ser ampliada, de
+  100% a 150%, nas definições.
 - **Nove idiomas**: inglês, francês, alemão, espanhol, italiano, neerlandês, polaco e português do Brasil e de Portugal.
 - **A sua configuração está segura**: com cópia de segurança automática, exportada ou importada com um clique.
 - **Atualiza-se sozinho**: o FolderSwitch verifica uma vez por dia se há uma nova versão e propõe instalá-la. Isto pode

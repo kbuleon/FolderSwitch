@@ -85,7 +85,8 @@ Die Einstellungen, mit sieben Designs in Hell und Dunkel:
 - **Symbole, die etwas sagen.** Registerkarten und Gruppen erhalten aus ihrem Namen ein Emoji („Finanzen“ bekommt eine
   Banknote, „Fotos“ eine Kamera) oder das, das Sie auswählen. Dateien zeigen ihr Windows-Symbol und Webseiten ihr
   eigenes.
-- **Sieben Designs**, jedes in Hell und Dunkel oder passend zu Windows.
+- **Sieben Designs**, jedes in Hell und Dunkel oder passend zu Windows. Das ganze Fenster lässt sich in den
+  Einstellungen vergrößern, von 100 % bis 150 %.
 - **Neun Sprachen**: Englisch, Französisch, Deutsch, Spanisch, Italienisch, Niederländisch, Polnisch sowie Portugiesisch
   aus Brasilien und aus Portugal.
 - **Ihre Konfiguration ist sicher**: automatisch gesichert und mit einem Klick exportiert oder importiert.

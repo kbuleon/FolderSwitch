@@ -83,7 +83,8 @@ Le impostazioni, con sette temi in chiaro e scuro:
   aggiunge il file selezionato. Da Firefox, Chrome o Edge, «URL corrente» aggiunge la pagina che stai leggendo.
 - **Icone che parlano.** Le schede e i gruppi ricevono un'emoji dal loro nome («Finanze» riceve una banconota, «Foto»
   una fotocamera), oppure quella che scegli tu. I file mostrano la loro icona di Windows, e i siti la propria.
-- **Sette temi**, ciascuno in chiaro e scuro, o in linea con Windows.
+- **Sette temi**, ciascuno in chiaro e scuro, o in linea con Windows. Tutta la finestra può essere ingrandita, dal
+  100% al 150%, nelle impostazioni.
 - **Nove lingue**: inglese, francese, tedesco, spagnolo, italiano, olandese, polacco e portoghese del Brasile e del
   Portogallo.
 - **La tua configurazione è al sicuro**: salvata automaticamente, esportata o importata con un clic.

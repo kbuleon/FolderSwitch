@@ -37,6 +37,11 @@ namespace FolderSwitch.App.Views;
 /// (<see cref="MainView.OnWindowDeactivated"/>); whether the window hides is the controller's call.
 /// </para>
 /// <para>
+/// <b>Zoom.</b> The content is drawn at the zoom of the appearance (<see cref="MainView"/>). The window's minimum width,
+/// <see cref="MinWidthAt100"/>, is its content's, less the window's own border (Windows 10): in the content's units, the
+/// zoom's layout transform widens it too, so that a narrow board keeps its look, only larger.
+/// </para>
+/// <para>
 /// <b>Text.</b> Laid out with layout rounding (crisp lines at every scale) and formatted in WPF's default « Ideal »
 /// mode: « Display » mode, once the scale changed under existing text (the window moved to a monitor at 150 %),
 /// drew ellipses on names that had room to spare in the off-screen renders.
@@ -52,6 +57,9 @@ public partial class MainWindow : Window
 
     /// <summary>Group corners at or under this radius make the window's corners small.</summary>
     private const int SmallCornersUpTo = 4;
+
+    /// <summary>The narrowest the window is, in DIPs, at a zoom of 100 %, its border included.</summary>
+    private const double MinWidthAt100 = 360;
 
     private bool _closingForExit;
     private nint _hwnd;
@@ -76,6 +84,8 @@ public partial class MainWindow : Window
         {
             BorderThickness = new Thickness(1);
         }
+
+        View.MinWidth = MinWidthAt100 - BorderThickness.Left - BorderThickness.Right;
     }
 
     /// <summary>The appearance drawn (<see cref="AppearanceState"/>), from the resource <see cref="ThemeKeys.Appearance"/>.</summary>

@@ -183,6 +183,7 @@ public static class ConfigSerializer
 
         config.Appearance.DefaultColumnWidth = ColumnWidths.Clamp(config.Appearance.DefaultColumnWidth);
         var defaultColumnWidth = config.Appearance.DefaultColumnWidth;
+        config.Appearance.Zoom = ZoomLevels.Nearest(config.Appearance.Zoom);
 
         config.Tabs ??= new List<Tab>();
         config.Tabs.RemoveAll(tab => tab is null);

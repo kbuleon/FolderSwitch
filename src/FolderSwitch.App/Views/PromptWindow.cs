@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using FolderSwitch.App.Diagnostics;
 using FolderSwitch.App.Themes;
+using FolderSwitch.App.Views.Layout;
 using FolderSwitch.Windows.SystemServices;
 
 namespace FolderSwitch.App.Views;
@@ -26,7 +27,8 @@ internal interface IPromptContent
 /// It also hosts the window that asks for a web address (<see cref="UrlPromptView"/>).
 /// Borderless like the main window: rounded and shadowed by the Desktop Window Manager on Windows 11, with a 1 px
 /// border on Windows 10. Modal; owned by the main window when it is on screen (centered on it, and the focus goes back
-/// to it afterwards), else centered on the screen and listed in the taskbar so that it can be found.
+/// to it afterwards), else centered on the screen and listed in the taskbar so that it can be found. Drawn at the zoom of
+/// the main window (<see cref="WindowZoom"/>), which it grows with.
 /// </summary>
 internal sealed class PromptWindow : Window
 {
@@ -35,22 +37,23 @@ internal sealed class PromptWindow : Window
 
     /// <param name="view">The content.</param>
     /// <param name="owner">The window it belongs to, when it is on screen.</param>
+    /// <param name="zoom">The zoom it is drawn at, in percent (that of the main window).</param>
     /// <param name="onTop">
     /// Without an owner, the box is topmost and shown without being activated, so that it is not lost behind other
     /// windows when Windows refuses the foreground to a background application; it does not take the keyboard focus
     /// by itself (a click or the global shortcut gives it).
     /// </param>
-    public PromptWindow(PromptView view, Window? owner, bool onTop = false)
-        : this(view, view, owner, onTop)
+    public PromptWindow(PromptView view, Window? owner, int zoom, bool onTop = false)
+        : this(view, view, owner, zoom, onTop)
     {
     }
 
-    public PromptWindow(UrlPromptView view, Window? owner)
-        : this(view, view, owner, onTop: false)
+    public PromptWindow(UrlPromptView view, Window? owner, int zoom)
+        : this(view, view, owner, zoom, onTop: false)
     {
     }
 
-    private PromptWindow(UserControl content, IPromptContent view, Window? owner, bool onTop)
+    private PromptWindow(UserControl content, IPromptContent view, Window? owner, int zoom, bool onTop)
     {
         ArgumentNullException.ThrowIfNull(content);
         ArgumentNullException.ThrowIfNull(view);
@@ -77,6 +80,7 @@ internal sealed class PromptWindow : Window
         SetResourceReference(BackgroundProperty, ThemeKeys.Menu);
         SetResourceReference(BorderBrushProperty, ThemeKeys.WindowBorder);
         BorderThickness = WindowFrame.SupportsRoundedCorners ? new Thickness(0) : new Thickness(1);
+        WindowZoom.Apply(content, zoom);
         Content = content;
 
         view.Answered += OnAnswered;

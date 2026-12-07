@@ -484,6 +484,9 @@ internal static class ShellNative
     /// <summary><c>SHGFI_SMALLICON</c>: the small icon, with <see cref="ShgfiIcon"/>.</summary>
     public const uint ShgfiSmallIcon = 0x00000001;
 
+    /// <summary><c>SHGFI_LARGEICON</c>: the large icon, with <see cref="ShgfiIcon"/> (no flag: the shell's default).</summary>
+    public const uint ShgfiLargeIcon = 0x00000000;
+
     /// <summary><c>SHGFI_USEFILEATTRIBUTES</c>: the name is only an extension to look up: the file is not touched.</summary>
     public const uint ShgfiUseFileAttributes = 0x00000010;
 

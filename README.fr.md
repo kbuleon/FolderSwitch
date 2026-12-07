@@ -85,7 +85,8 @@ Les paramètres, avec sept thèmes en clair et en sombre :
 - **Des icônes parlantes.** Les onglets et les groupes reçoivent un emoji d'après leur nom (« Finance » obtient un
   billet de banque, « Photos » un appareil photo), ou celui que vous choisissez. Les fichiers affichent leur icône
   Windows, et les sites la leur.
-- **Sept thèmes**, chacun en clair et en sombre, ou en suivant Windows.
+- **Sept thèmes**, chacun en clair et en sombre, ou en suivant Windows. Toute la fenêtre peut être agrandie, de
+  100 % à 150 %, dans les paramètres.
 - **Neuf langues** : anglais, français, allemand, espagnol, italien, néerlandais, polonais, et portugais du Brésil et du
   Portugal.
 - **Votre configuration est en sécurité** : sauvegardée automatiquement, exportée ou importée en un clic.

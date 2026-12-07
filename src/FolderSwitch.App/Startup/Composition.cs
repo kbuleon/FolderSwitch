@@ -18,6 +18,7 @@ using FolderSwitch.App.Views;
 using FolderSwitch.Core.Activation;
 using FolderSwitch.Core.Hotkeys;
 using FolderSwitch.Core.Icons;
+using FolderSwitch.Core.Layout;
 using FolderSwitch.Core.Localization;
 using FolderSwitch.Core.Model;
 using FolderSwitch.Core.Persistence;
@@ -140,7 +141,8 @@ internal sealed class Composition : IDisposable
         ApplyConfiguredLanguage(Localizer, config);
         PrepareKeywords(Localizer.Code);
 
-        Prompts = new UserPrompts(Localizer, () => _window, silent: _options.SelfTest);
+        // Its boxes are drawn at the zoom of the main window, once the appearance exists.
+        Prompts = new UserPrompts(Localizer, () => _window, silent: _options.SelfTest, zoom: () => _appearance?.Zoom ?? ZoomLevels.Default);
         var prompts = Prompts;
         var persistence = new ConfigPersistence(store, readOnly, () => prompts.ShowErrorLater("Config.SaveFailed"));
         var exePath = ExecutablePath();

@@ -133,6 +133,8 @@
   "Settings.BoardSection": "Tablica",
   "Settings.DefaultColumnWidth": "Domyślna szerokość kolumn",
   "Settings.ShowItemPaths": "Pokaż ścieżkę elementów",
+  "Settings.ZoomSection": "Powiększenie",
+  "Settings.ZoomLevel": "{0}%",
   "Color.blue": "Niebieski",
   "Color.cyan": "Cyjan",
   "Color.green": "Zielony",

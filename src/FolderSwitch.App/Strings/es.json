@@ -133,6 +133,8 @@
   "Settings.BoardSection": "Tablero",
   "Settings.DefaultColumnWidth": "Ancho predeterminado de las columnas",
   "Settings.ShowItemPaths": "Mostrar la ruta de los elementos",
+  "Settings.ZoomSection": "Zoom",
+  "Settings.ZoomLevel": "{0} %",
   "Color.blue": "Azul",
   "Color.cyan": "Cian",
   "Color.green": "Verde",

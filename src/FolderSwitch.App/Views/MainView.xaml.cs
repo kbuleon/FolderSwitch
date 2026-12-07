@@ -10,6 +10,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using FolderSwitch.App.Diagnostics;
+using FolderSwitch.App.Views.Layout;
+using FolderSwitch.Core.Layout;
 using FolderSwitch.Core.Services;
 using FolderSwitch.Presentation.ViewModels;
 
@@ -41,6 +43,11 @@ namespace FolderSwitch.App.Views;
 /// dialog layer opens.
 /// </para>
 /// <para>
+/// <b>Zoom.</b> Everything here, the settings and About windows and the flyouts included, is drawn at the zoom of the
+/// appearance (<see cref="AppearanceViewModel.Zoom"/>, <see cref="WindowZoom"/>), which follows it at once: the window
+/// grows or shrinks with its content.
+/// </para>
+/// <para>
 /// <b>Rename.</b> Nothing in the window takes the keyboard focus but a rename's text box (and, in its flyout, the icon
 /// picker's filter box), so a click elsewhere would
 /// leave it focused: such a click commits the rename first (<see cref="InlineRename.Commit"/>), then goes on to what
@@ -59,7 +66,7 @@ public partial class MainView : UserControl
         nameof(Appearance),
         typeof(AppearanceViewModel),
         typeof(MainView),
-        new PropertyMetadata(null));
+        new PropertyMetadata(null, (d, e) => ((MainView)d).OnAppearanceChanged(e)));
 
     /// <summary>The name of the icon button of a tab and of a group's header, where the icon picker opens.</summary>
     internal const string IconButtonName = "IconButton";
@@ -91,7 +98,10 @@ public partial class MainView : UserControl
         set => SetValue(TextsProperty, value);
     }
 
-    /// <summary>The view model of the settings window's appearance page (a dependency property: the title bar binds to it).</summary>
+    /// <summary>
+    /// The view model of the settings window's appearance page (a dependency property: the title bar binds to it); the
+    /// zoom of the whole view.
+    /// </summary>
     public AppearanceViewModel? Appearance
     {
         get => (AppearanceViewModel?)GetValue(AppearanceProperty);
@@ -380,6 +390,31 @@ public partial class MainView : UserControl
         DialogFrame.Child = content;
         DialogLayer.Visibility = Visibility.Visible;
     }
+
+    private void OnAppearanceChanged(DependencyPropertyChangedEventArgs e)
+    {
+        if (e.OldValue is AppearanceViewModel old)
+        {
+            old.PropertyChanged -= OnAppearancePropertyChanged;
+        }
+
+        if (e.NewValue is AppearanceViewModel appearance)
+        {
+            appearance.PropertyChanged += OnAppearancePropertyChanged;
+        }
+
+        ApplyZoom();
+    }
+
+    private void OnAppearancePropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is null or "" or nameof(AppearanceViewModel.Zoom))
+        {
+            ApplyZoom();
+        }
+    }
+
+    private void ApplyZoom() => WindowZoom.Apply(this, Appearance?.Zoom ?? ZoomLevels.Default);
 
     private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
     {

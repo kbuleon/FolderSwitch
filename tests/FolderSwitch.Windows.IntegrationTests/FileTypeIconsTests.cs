@@ -2,19 +2,22 @@
 // Copyright (C) 2026 Karl BULEON
 // Additional terms under GPLv3 section 7: see the License section of README.md.
 
+using FolderSwitch.Core.Services;
 using FolderSwitch.Windows.Shell;
 
 namespace FolderSwitch.Windows.IntegrationTests;
 
-/// <summary>The small icon Windows associates with a file extension, read without touching any file.</summary>
+/// <summary>The small and large icons Windows associates with a file extension, read without touching any file.</summary>
 public sealed class FileTypeIconsTests
 {
-    [Fact]
-    public void Known_extension_gives_pixels()
+    [Theory]
+    [InlineData(IconSize.Small)]
+    [InlineData(IconSize.Large)]
+    public void Known_extension_gives_pixels(IconSize size)
     {
         using var icons = new FileTypeIcons();
 
-        var pixels = icons.SmallIconFor(".txt");
+        var pixels = icons.IconFor(".txt", size);
 
         Assert.NotNull(pixels);
         Assert.True(pixels.Width > 0);
@@ -24,11 +27,24 @@ public sealed class FileTypeIconsTests
     }
 
     [Fact]
+    public void The_large_icon_is_larger_than_the_small_one()
+    {
+        using var icons = new FileTypeIcons();
+
+        var small = icons.IconFor(".txt", IconSize.Small);
+        var large = icons.IconFor(".txt", IconSize.Large);
+
+        Assert.NotNull(small);
+        Assert.NotNull(large);
+        Assert.True(large.Width > small.Width, $"large {large.Width} px, small {small.Width} px");
+    }
+
+    [Fact]
     public void Unknown_extension_gives_generic_or_null_without_throwing()
     {
         using var icons = new FileTypeIcons();
 
-        var pixels = icons.SmallIconFor(".zzzqqq");
+        var pixels = icons.IconFor(".zzzqqq", IconSize.Small);
 
         if (pixels is not null)
         {
@@ -46,18 +62,29 @@ public sealed class FileTypeIconsTests
     {
         using var icons = new FileTypeIcons();
 
-        _ = icons.SmallIconFor(extension);
+        _ = icons.IconFor(extension, IconSize.Small);
     }
 
     [Fact]
-    public void The_extension_is_cached_in_lower_case()
+    public void An_unknown_size_gives_nothing()
     {
         using var icons = new FileTypeIcons();
 
-        var upper = icons.SmallIconFor(".TXT");
-        var lower = icons.SmallIconFor(".txt");
+        Assert.Null(icons.IconFor(".txt", (IconSize)42));
+    }
+
+    [Fact]
+    public void The_extension_is_cached_in_lower_case_and_per_size()
+    {
+        using var icons = new FileTypeIcons();
+
+        var upper = icons.IconFor(".TXT", IconSize.Small);
+        var lower = icons.IconFor(".txt", IconSize.Small);
+        var large = icons.IconFor(".Txt", IconSize.Large);
 
         Assert.Same(upper, lower);
+        Assert.NotSame(lower, large);
+        Assert.Same(large, icons.IconFor(".txt", IconSize.Large));
     }
 
     [Fact]
@@ -65,7 +92,7 @@ public sealed class FileTypeIconsTests
     {
         using var icons = new FileTypeIcons();
 
-        var results = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => Task.Run(() => icons.SmallIconFor(".docx"))));
+        var results = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => Task.Run(() => icons.IconFor(".docx", IconSize.Large))));
 
         Assert.All(results, r => Assert.NotNull(r));
         Assert.All(results, r => Assert.Same(results[0], r));

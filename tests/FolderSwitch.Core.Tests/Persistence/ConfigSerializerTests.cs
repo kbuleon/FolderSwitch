@@ -545,6 +545,58 @@ public class ConfigSerializerTests
         Assert.Throws<ConfigFormatException>(() => ConfigSerializer.Deserialize(json));
     }
 
+    // ----- Zoom of the window -----
+
+    [Fact]
+    public void Zoom_is_100_when_absent()
+    {
+        var config = ConfigSerializer.Deserialize(OneColumnJson("\"appearance\": { }, ", "{ \"groups\": [] }"));
+
+        Assert.Equal(100, config.Appearance.Zoom);
+    }
+
+    [Theory]
+    [InlineData(100, 100)]
+    [InlineData(125, 125)]
+    [InlineData(117, 110)]
+    [InlineData(118, 125)]
+    [InlineData(105, 100)]
+    [InlineData(99, 100)]
+    [InlineData(0, 100)]
+    [InlineData(300, 150)]
+    public void Zoom_is_brought_to_the_nearest_level(int stored, int expected)
+    {
+        var json = OneColumnJson("\"appearance\": { \"zoom\": " + stored + " }, ", "{ \"groups\": [] }");
+
+        Assert.Equal(expected, ConfigSerializer.Deserialize(json).Appearance.Zoom);
+    }
+
+    [Fact]
+    public void Zoom_round_trips()
+    {
+        var original = TestConfigs.Minimal();
+        original.Appearance.Zoom = 150;
+
+        var json = ConfigSerializer.Serialize(original);
+
+        Assert.Contains("\"zoom\": 150", json);
+        Assert.Contains("\"schemaVersion\": 3", json);
+        Assert.Equal(150, ConfigSerializer.Deserialize(json).Appearance.Zoom);
+    }
+
+    [Theory]
+    [InlineData("\"125\"")]
+    [InlineData("125.5")]
+    [InlineData("true")]
+    [InlineData("null")]
+    [InlineData("{ }")]
+    public void Zoom_that_is_not_an_integer_is_a_format_error(string stored)
+    {
+        var json = OneColumnJson("\"appearance\": { \"zoom\": " + stored + " }, ", "{ \"groups\": [] }");
+
+        Assert.Throws<ConfigFormatException>(() => ConfigSerializer.Deserialize(json));
+    }
+
     [Theory]
     [InlineData("""{ "schemaVersion": 1, "tabs": [ { "name": "A", "columns": [] } ] }""")]
     [InlineData("""{ "schemaVersion": 1, "tabs": [ { "name": "A", "columns": [ null ] } ] }""")]

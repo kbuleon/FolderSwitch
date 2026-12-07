@@ -84,7 +84,8 @@ Los ajustes, con siete temas en claro y oscuro:
   la página que estás leyendo.
 - **Iconos que hablan.** Las pestañas y los grupos reciben un emoji a partir de su nombre («Finanzas» recibe un billete,
   «Fotos» una cámara), o el que tú elijas. Los archivos muestran su icono de Windows, y los sitios web el suyo.
-- **Siete temas**, cada uno en claro y oscuro, o siguiendo a Windows.
+- **Siete temas**, cada uno en claro y oscuro, o siguiendo a Windows. Toda la ventana se puede ampliar, del 100 %
+  al 150 %, en los ajustes.
 - **Nueve idiomas**: inglés, francés, alemán, español, italiano, neerlandés, polaco y portugués de Brasil y de Portugal.
 - **Tu configuración está a salvo**: se copia automáticamente y se exporta o importa con un clic.
 - **Se actualiza solo**: FolderSwitch comprueba una vez al día si hay una versión nueva y se ofrece a instalarla. Se

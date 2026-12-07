@@ -12,7 +12,7 @@ using FolderSwitch.Presentation.Services;
 namespace FolderSwitch.Presentation.ViewModels;
 
 /// <summary>
-/// The appearance menu: mode, theme, background color, group corners, default column width and whether item paths are shown, written to <c>config.Appearance</c>.
+/// The appearance menu: mode, theme, background color, group corners, default column width, whether item paths are shown and the zoom of the window, written to <c>config.Appearance</c>.
 /// <para>
 /// Every change is written to the configuration, which is then saved exactly once; a value already in place, or
 /// one that is not valid, changes and saves nothing. Whenever what the window is drawn with changes (a change of
@@ -202,6 +202,27 @@ public sealed class AppearanceViewModel : ObservableObject, IDisposable
         }
     }
 
+    /// <summary>
+    /// The zoom of the whole window, in percent (<see cref="ZoomLevels.Levels"/>): set to the nearest level. It changes
+    /// the size things are drawn at, not their colors: <see cref="AppearanceChanged"/> is not raised for it.
+    /// </summary>
+    public int Zoom
+    {
+        get => Appearance.Zoom;
+        set
+        {
+            var zoom = ZoomLevels.Nearest(value);
+            if (zoom == Appearance.Zoom)
+            {
+                return;
+            }
+
+            Appearance.Zoom = zoom;
+            OnPropertyChanged();
+            Save();
+        }
+    }
+
     /// <summary>The tokens the window is drawn with now: the value <see cref="AppearanceChanged"/> last carried.</summary>
     public ThemeTokens Tokens => _tokens;
 
@@ -231,6 +252,7 @@ public sealed class AppearanceViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(Radius));
         OnPropertyChanged(nameof(DefaultColumnWidth));
         OnPropertyChanged(nameof(ShowItemPaths));
+        OnPropertyChanged(nameof(Zoom));
         Refresh();
     }
 

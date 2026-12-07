@@ -418,4 +418,73 @@ public class AppearanceViewModelTests
         Assert.Contains(nameof(AppearanceViewModel.DefaultColumnWidth), changes);
         Assert.Equal(300, vm.DefaultColumnWidth);
     }
+
+    // ----- Zoom of the window -----
+
+    [Fact]
+    public void Zoom_is_100_by_default_and_a_change_is_raised_and_saved_once()
+    {
+        using var vm = Create();
+        var changes = RecordChanges(vm);
+        var events = RecordAppearance(vm);
+
+        Assert.Equal(100, vm.Zoom);
+
+        vm.Zoom = 125;
+
+        Assert.Equal(125, _config.Appearance.Zoom);
+        Assert.Contains(nameof(AppearanceViewModel.Zoom), changes);
+        Assert.Equal(1, _persistence.SaveCount);
+
+        // The colors and corners are not what changed.
+        Assert.Empty(events);
+
+        vm.Zoom = 125;
+
+        Assert.Equal(1, _persistence.SaveCount);
+    }
+
+    [Theory]
+    [InlineData(117, 110)]
+    [InlineData(118, 125)]
+    [InlineData(300, 150)]
+    public void Zoom_takes_the_nearest_level(int requested, int expected)
+    {
+        using var vm = Create();
+
+        vm.Zoom = requested;
+
+        Assert.Equal(expected, vm.Zoom);
+        Assert.Equal(expected, _config.Appearance.Zoom);
+        Assert.Equal(1, _persistence.SaveCount);
+    }
+
+    [Fact]
+    public void A_zoom_whose_nearest_level_is_the_current_one_changes_and_saves_nothing()
+    {
+        using var vm = Create();
+        var changes = RecordChanges(vm);
+
+        vm.Zoom = 99;
+        vm.Zoom = 105;
+
+        Assert.Equal(100, vm.Zoom);
+        Assert.Empty(changes);
+        Assert.Equal(0, _persistence.SaveCount);
+    }
+
+    [Fact]
+    public void Reload_raises_Zoom()
+    {
+        using var vm = Create();
+        var changes = RecordChanges(vm);
+        var imported = new AppConfig();
+        imported.Appearance.Zoom = 150;
+
+        vm.Reload(imported);
+
+        Assert.Contains(nameof(AppearanceViewModel.Zoom), changes);
+        Assert.Equal(150, vm.Zoom);
+        Assert.Equal(0, _persistence.SaveCount);
+    }
 }

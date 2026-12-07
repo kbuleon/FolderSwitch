@@ -22,4 +22,7 @@ public sealed class Appearance
 
     /// <summary>Whether the grey text next to an item's name (its path, host or stored folder form) is shown.</summary>
     public bool ShowItemPaths { get; set; } = true;
+
+    /// <summary>The zoom of the whole window, in percent: one of <see cref="ZoomLevels.Levels"/> (100, 110, 125, 150).</summary>
+    public int Zoom { get; set; } = ZoomLevels.Default;
 }

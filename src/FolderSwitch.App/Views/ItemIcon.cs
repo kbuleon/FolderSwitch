@@ -8,6 +8,8 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using FolderSwitch.App.Diagnostics;
+using FolderSwitch.App.Views.Layout;
+using FolderSwitch.Core.Layout;
 using FolderSwitch.Core.Services;
 
 namespace FolderSwitch.App.Views;
@@ -15,8 +17,8 @@ namespace FolderSwitch.App.Views;
 /// <summary>
 /// The pictures of the items that do not come from the application: the icon Windows gives a file type
 /// (<see cref="IFileTypeIcons"/>) and the icon a site gave itself (its favicon, a file of the cache). Both are made off
-/// the UI thread, frozen, and kept for the life of the process: one per extension, one per favicon file. A picture
-/// that cannot be made is <c>null</c>, kept as well: the item keeps its drawn icon.
+/// the UI thread, frozen, and kept for the life of the process: one per extension and size of the shell's icon, one per
+/// favicon file. A picture that cannot be made is <c>null</c>, kept as well: the item keeps its drawn icon.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -43,24 +45,28 @@ internal sealed class ItemIcons
 
     private readonly IFileTypeIcons? _fileTypes;
     private readonly SemaphoreSlim _shell = new(1, 1);
-    private readonly Dictionary<string, Task<ImageSource?>> _types = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<(string Extension, IconSize Size), Task<ImageSource?>> _types = new();
     private readonly Dictionary<string, Task<ImageSource?>> _favicons = new(StringComparer.OrdinalIgnoreCase);
 
     /// <param name="fileTypes">Where the icons of the file types come from; <c>null</c>: every file keeps its drawn icon.</param>
     public ItemIcons(IFileTypeIcons? fileTypes) => _fileTypes = fileTypes;
 
-    /// <summary>The icon of the files of <paramref name="extension"/> (<c>.xlsx</c>, with its dot); <c>null</c> when Windows gives none.</summary>
-    public Task<ImageSource?> TypeIconAsync(string extension)
+    /// <summary>
+    /// The icon of <paramref name="size"/> of the files of <paramref name="extension"/> (<c>.xlsx</c>, with its dot);
+    /// <c>null</c> when Windows gives none.
+    /// </summary>
+    public Task<ImageSource?> TypeIconAsync(string extension, IconSize size)
     {
         if (_fileTypes is not { } fileTypes)
         {
             return Task.FromResult<ImageSource?>(null);
         }
 
-        if (!_types.TryGetValue(extension, out var task))
+        var key = (extension.ToLowerInvariant(), size);
+        if (!_types.TryGetValue(key, out var task))
         {
-            task = Task.Run(() => ReadTypeIconAsync(fileTypes, extension));
-            _types.Add(extension, task);
+            task = Task.Run(() => ReadTypeIconAsync(fileTypes, extension, size));
+            _types.Add(key, task);
         }
 
         return task;
@@ -82,12 +88,12 @@ internal sealed class ItemIcons
     internal void WaitForPending(TimeSpan timeout) =>
         Task.WhenAll(_types.Values.Concat(_favicons.Values)).Wait(timeout);
 
-    private async Task<ImageSource?> ReadTypeIconAsync(IFileTypeIcons fileTypes, string extension)
+    private async Task<ImageSource?> ReadTypeIconAsync(IFileTypeIcons fileTypes, string extension, IconSize size)
     {
         await _shell.WaitAsync().ConfigureAwait(false);
         try
         {
-            return ToBitmap(fileTypes.SmallIconFor(extension));
+            return ToBitmap(fileTypes.IconFor(extension, size));
         }
         catch (Exception e) when (!ExceptionPolicy.IsCritical(e))
         {
@@ -145,6 +151,10 @@ internal sealed class ItemIcons
 /// (<see cref="FaviconPath"/>, first when both are set). Empty, <see cref="HasPicture"/> false, for anything else, until
 /// the picture arrives, and when there is none: the item's drawn icon shows in its place (see <see cref="ItemView"/>).
 /// </summary>
+/// <remarks>
+/// A file's icon is the shell's small one at 100 %; above it (<see cref="WindowZoom"/>), the large one, drawn smoothly
+/// in the same 16-DIP box, so that it stays sharp (<see cref="ZoomLevels.IconSizeAt"/>). A change of zoom asks again.
+/// </remarks>
 public sealed class ItemIcon : Image
 {
     public static readonly DependencyProperty ExtensionProperty = DependencyProperty.Register(
@@ -160,6 +170,10 @@ public sealed class ItemIcon : Image
 
     /// <summary>Tells a picture that arrives for an older request from the current one.</summary>
     private int _request;
+
+    static ItemIcon() =>
+        WindowZoom.ZoomProperty.OverrideMetadata(typeof(ItemIcon), new FrameworkPropertyMetadata(
+            ZoomLevels.Default, FrameworkPropertyMetadataOptions.Inherits, OnSourceChanged));
 
     public ItemIcon()
     {
@@ -197,7 +211,7 @@ public sealed class ItemIcon : Image
         var icons = MainView.Of(this)?.Icons;
         var task = icons is null ? null
             : FaviconPath is { Length: > 0 } path ? icons.FaviconAsync(path)
-            : Extension is { Length: > 0 } extension ? icons.TypeIconAsync(extension)
+            : Extension is { Length: > 0 } extension ? icons.TypeIconAsync(extension, ZoomLevels.IconSizeAt(WindowZoom.GetZoom(this)))
             : null;
 
         if (task is null || task.IsCompleted)
