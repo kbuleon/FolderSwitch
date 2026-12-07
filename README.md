@@ -73,13 +73,14 @@ The settings, with seven themes in light and dark:
   folder-picker dialogs go straight to the folder you click. Ctrl + click opens it in a new Explorer tab instead (a new window on Windows 10).
 - **A board you arrange by drag and drop.** Tabs, columns, groups with a color that fold away, and in them folders,
   files, web sites, Windows special folders (Desktop, Documents, This PC…) and separators. Columns keep the width you
-  give them: in Edit mode, one click sets them all to the same width, another gives each one its own color. The grey path next to each name can be
-  hidden. Every change is saved at once.
+  give them: in Edit mode, one click sets them all to the same width, another gives each one its own color. The gray
+  path next to each name can be hidden. Every change is saved at once.
 - **Add things where you are.** From File Explorer or a file dialog, « Current folder » adds the folder you are in, in
   one click, and the file picker opens there; from File Explorer, « Selected file » adds the file you have selected.
   From Firefox, Chrome or Edge, « Current URL » adds the page you are reading.
 - **Icons that speak.** Tabs and groups get an emoji from their name (« Finance » gets a banknote, « Photos » a
-  camera), or the one you pick. Files show their Windows icon, and sites their own icon.
+  camera), or the one you pick. Files show their Windows icon, each program and shortcut its own, and sites
+  their own icon.
 - **Seven themes**, each in light and dark, or following Windows. The whole window can be zoomed, from 100% to
   150%, in the settings.
 - **Nine languages**: English, French, German, Spanish, Italian, Dutch, Polish, and Portuguese of Brazil and of

@@ -7,6 +7,8 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Threading;
+using FolderSwitch.App.Diagnostics.Snapshots;
 using FolderSwitch.App.Views;
 using FolderSwitch.App.Views.Layout;
 using FolderSwitch.Core.Activation;
@@ -90,6 +92,41 @@ public sealed class MainViewBindingTests
         {
             box.Close();
         }
+    });
+
+    [Fact]
+    public void The_secondary_text_of_an_item_follows_the_show_paths_setting_of_an_appearance_assigned_after_construction() => OnSta(() =>
+    {
+        UseSharedStyles();
+        var localizer = Localizer.LoadFromDirectory(Path.Combine(AppContext.BaseDirectory, "Strings"));
+        localizer.SetLanguage("en");
+        var config = new AppConfig();
+        var group = new Group();
+        group.Items.Add(new Item { Kind = ItemKind.File, Path = @"C:\Docs\Notes.txt" });
+        var column = new Column();
+        column.Groups.Add(group);
+        var tab = new Tab { Name = "Work" };
+        tab.Columns.Add(column);
+        config.Tabs.Add(tab);
+        var services = new SnapshotServices();
+        var board = new MainViewModel(config, services, services, services, services, services, services, services, localizer, services.Icons);
+        using var appearance = new AppearanceViewModel(config, new FakeSystem(), new FakePersistence());
+
+        var itemView = new ItemView { DataContext = board.ActiveTab.Columns[0].Groups[0].Items[0] };
+        var view = new MainView { Content = new Grid { Children = { itemView } } };
+        view.Appearance = appearance;
+
+        // The bindings of a view that has no window attach on the dispatcher's next idle turn.
+        Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+
+        var path = Descendants(itemView).OfType<TextBlock>().Single(t => t.Text == @"C:\Docs\Notes.txt");
+        Assert.Equal(Visibility.Visible, path.Visibility);
+
+        appearance.ShowItemPaths = false;
+        Assert.Equal(Visibility.Collapsed, path.Visibility);
+
+        appearance.ShowItemPaths = true;
+        Assert.Equal(Visibility.Visible, path.Visibility);
     });
 
     /// <summary>The application's shared styles, which the views' XAML asks for (loaded on this test's thread).</summary>

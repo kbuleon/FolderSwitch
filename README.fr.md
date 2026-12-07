@@ -76,15 +76,15 @@ Les paramètres, avec sept thèmes en clair et en sombre :
 - **Un tableau que vous organisez par glisser-déposer.** Des onglets, des colonnes, des groupes colorés et repliables,
   et dedans des dossiers, des fichiers, des sites web, des dossiers spéciaux de Windows (Bureau, Documents, Ce PC…) et
   des séparateurs. Les colonnes gardent la largeur que vous leur donnez : en mode Modifier, un clic leur donne à toutes
-  la même largeur, un autre une couleur à chacune. Le chemin en gris à côté de chaque nom peut
-  être masqué. Chaque modification est enregistrée immédiatement.
+  la même largeur, un autre une couleur à chacune. Le chemin en gris à côté de chaque nom peut être masqué. Chaque
+  modification est enregistrée immédiatement.
 - **Ajoutez les choses là où vous êtes.** Depuis l'Explorateur de fichiers ou une boîte de dialogue de fichier, «
   Dossier courant » ajoute le dossier dans lequel vous vous trouvez, en un clic, et le sélecteur de fichier s'y ouvre
   ; depuis l'Explorateur, « Fichier sélectionné » ajoute le fichier sélectionné. Depuis Firefox, Chrome ou Edge, « URL
   courante » ajoute la page que vous lisez.
 - **Des icônes parlantes.** Les onglets et les groupes reçoivent un emoji d'après leur nom (« Finance » obtient un
   billet de banque, « Photos » un appareil photo), ou celui que vous choisissez. Les fichiers affichent leur icône
-  Windows, et les sites la leur.
+  Windows, chaque programme et chaque raccourci la sienne, et les sites la leur.
 - **Sept thèmes**, chacun en clair et en sombre, ou en suivant Windows. Toute la fenêtre peut être agrandie, de
   100 % à 150 %, dans les paramètres.
 - **Neuf langues** : anglais, français, allemand, espagnol, italien, néerlandais, polonais, et portugais du Brésil et du

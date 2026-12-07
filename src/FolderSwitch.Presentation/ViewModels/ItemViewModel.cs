@@ -4,6 +4,7 @@
 
 using FolderSwitch.Core.Localization;
 using FolderSwitch.Core.Model;
+using FolderSwitch.Core.Services;
 using FolderSwitch.Core.SpecialFolders;
 using FolderSwitch.Core.Web;
 
@@ -74,6 +75,12 @@ public sealed class ItemViewModel : RenamableViewModel
 
     /// <summary>The extension of a file, with its dot (<c>.xlsx</c>), for the icon of its type; <c>null</c> for anything else or when it has none.</summary>
     public string? Extension => IsFile && Path.GetExtension(Model.Path) is { Length: > 1 } extension ? extension : null;
+
+    /// <summary>
+    /// The path of a program or a shortcut, as stored, whose own icon the item shows (<see cref="FileIconRules.ShowsOwnIcon"/>)
+    /// in place of the icon of its type; <c>null</c> for any other item.
+    /// </summary>
+    public string? OwnIconPath => IsFile && FileIconRules.ShowsOwnIcon(Model.Path) ? Model.Path : null;
 
     internal Item Model { get; }
 

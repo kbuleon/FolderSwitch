@@ -225,7 +225,7 @@ The configuration can be exported to a file and imported again from the Configur
 ## Privacy
 
 FolderSwitch collects nothing and sends nothing about you: no telemetry, no analytics, no identifier. Its debug log stays
-on the machine. It makes two kinds of network request, and no other:
+on the machine. It makes three kinds of network request, and no other:
 
 - The update check: the list of the releases of this repository from the GitHub API, then the feed of each release, a
   minute after FolderSwitch starts and then every 24 hours, unless « Check for updates automatically » is unticked (and
@@ -237,12 +237,17 @@ on the machine. It makes two kinds of network request, and no other:
   itself, up to 5 redirects, with no cookie and the single header `User-Agent: FolderSwitch/<version>`; it gives up after
   5 s in all, and reads 256 KiB at most from any response. Nothing from the board or the configuration is in a request.
   Reading the address of the page a browser shows (for « Current URL ») stays on the machine.
+- The icon of a program or a shortcut on a network location. A program (`.exe`) or a shortcut (`.lnk`) on a network
+  share or a mapped network drive (or a local shortcut whose icon or target lives on one) is read from that location
+  when the board is first drawn, with no click: Windows connects to that server, over the local network (a drive
+  mapped through WebDAV makes an HTTPS request). It waits 2 s at most for each file, sends nothing of its own, and a
+  location that does not answer is not asked again until FolderSwitch is restarted.
 
 The emoji data of the icons is shipped with the program: nothing is downloaded for it. So is the cup of Ko-fi's button
 in Edit mode: only a click on it opens the Ko-fi page, in the browser.
 
-With automatic update checks turned off (or in a copy Velopack did not install) and without a site on the board,
-FolderSwitch never connects on its own.
+With automatic update checks turned off (or in a copy Velopack did not install), without a site on the board and
+without a program or a shortcut on a network location, FolderSwitch never connects on its own.
 
 ## Known limits
 

@@ -6,9 +6,9 @@
 <!--
     An item of a group, bound to an ItemViewModel: its icon, the name, then the path (the host, for a site) in grey, both
     ellipsized when the column is too narrow (the full path is in the tooltip). The icon is a folder in the group's color,
-    the icon Windows gives the type of a file, the site's own icon, or the drawn file outline or globe until that one is
-    known and when there is none. Click or Ctrl+click opens it. An item the calling window cannot use (a file or a site,
-    from a file dialog) is faded, and its tooltip says why.
+    the icon Windows gives the type of a file (a program's or a shortcut's own icon once it is read), the site's own icon,
+    or the drawn file outline or globe until that one is known and when there is none. Click or Ctrl+click opens it. An
+    item the calling window cannot use (a file or a site, from a file dialog) is faded, and its tooltip says why.
     A separator is a thin line across the row instead, in the group's muted text color, never faded: 1 DIP with 3 DIPs
     of room above and below (7 DIPs in all) in normal use, where it does nothing (no highlight, no menu, no tooltip);
     16 DIPs in Customize mode, so that it is easy to grab, to right-click and to remove.
@@ -52,7 +52,7 @@
                             <Path Style="{StaticResource Fs.ItemIcon}" />
                         </Canvas>
                     </Viewbox>
-                    <local:ItemIcon x:Name="Picture" Extension="{Binding Extension}" FaviconPath="{Binding FaviconPath}" />
+                    <local:ItemIcon x:Name="Picture" Extension="{Binding Extension}" OwnIconPath="{Binding OwnIconPath}" FaviconPath="{Binding FaviconPath}" />
                 </Grid>
                 <Grid>
                     <TextBlock Text="{Binding DisplayName}"

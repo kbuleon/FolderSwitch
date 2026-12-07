@@ -167,3 +167,7 @@ GetDIBits
 DeleteObject
 GetDC
 ReleaseDC
+
+// File type icons: no critical-error box ("There is no disk in the drive") when a file's drive has no media
+SetThreadErrorMode
+THREAD_ERROR_MODE

@@ -3,6 +3,11 @@ This file is maintained by the agent: one section per version, the newest first,
 
 ------
 
+## 1.14.2 — Programs and shortcuts show their own icon
+<sub>2026-12-07 · FOS-0020</sub>
+
+A file item that is a program (`.exe`) or a shortcut (`.lnk`) shows the icon Windows shows for that very file: the program's own icon, a shortcut's chosen icon or its target's, without the shortcut arrow, small at 100 % and large above. The file is the item's path resolved as for opening it, read off the UI thread with a 2 s wait at most (on a network location too, which connects to that server; a drive without media gives no « no disk » box), and its answer is kept for the session; until it arrives, and if it fails (missing file, no icon, timeout), the item shows the icon of its type as before. After a timeout on a network share or a mapped network drive, its other files are not read again for the session (the debug log names it once); a timeout on a local drive fails that file only. Every other file still shows the icon of its type, read without touching the file.
+
 ## 1.14.1 — Zoom the whole window
 <sub>2026-12-07 · FOS-0020</sub>
 

@@ -2129,6 +2129,25 @@ public class MainViewModelTests
     }
 
     [Fact]
+    public void Programs_and_shortcuts_name_the_file_of_their_own_icon()
+    {
+        var h = new Harness(h => h.Media.Items.AddRange(
+        [
+            new Item { Kind = ItemKind.File, Path = @"%WINDIR%\NOTEPAD.EXE" },
+            new Item { Kind = ItemKind.File, Path = @"C:\Users\me\Desktop\Mail.lnk" },
+            new Item { Kind = ItemKind.Folder, Path = @"C:\Games\Old.exe" },
+            Site("https://example.com/setup.exe"),
+        ]));
+
+        Assert.Equal(@"%WINDIR%\NOTEPAD.EXE", h.ItemVm("NOTEPAD.EXE").OwnIconPath);
+        Assert.Equal(@"C:\Users\me\Desktop\Mail.lnk", h.ItemVm("Mail.lnk").OwnIconPath);
+        Assert.Null(h.ItemVm("Notes.txt").OwnIconPath);
+        Assert.Null(h.ItemVm("Old.exe").OwnIconPath);
+        Assert.Null(h.ItemVm("Music").OwnIconPath);
+        Assert.Null(h.ItemVm("example.com").OwnIconPath);
+    }
+
+    [Fact]
     public void Url_without_cached_favicon_is_fetched_once_per_session()
     {
         using var ui = new ManualSynchronizationContext();

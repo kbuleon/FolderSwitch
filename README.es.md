@@ -76,14 +76,14 @@ Los ajustes, con siete temas en claro y oscuro:
 - **Un tablero que organizas con arrastrar y soltar.** Pestañas, columnas, grupos de colores que se pueden plegar y,
   dentro, carpetas, archivos, sitios web, carpetas especiales de Windows (Escritorio, Documentos, Este equipo…) y
   separadores. Las columnas conservan el ancho que les das: en el modo Editar, un clic les da a todas el mismo ancho y
-  otro, un color a cada una. La ruta en gris junto a cada nombre se puede
-  ocultar. Cada cambio se guarda al instante.
+  otro, un color a cada una. La ruta en gris junto a cada nombre se puede ocultar. Cada cambio se guarda al instante.
 - **Añade cosas allí donde estés.** Desde el Explorador de archivos o un cuadro de diálogo de archivos, «Carpeta
   actual» añade la carpeta en la que estás con un solo clic, y el selector de archivos se abre en ella; desde el
   Explorador, «Archivo seleccionado» añade el archivo seleccionado. Desde Firefox, Chrome o Edge, «URL actual» añade
   la página que estás leyendo.
 - **Iconos que hablan.** Las pestañas y los grupos reciben un emoji a partir de su nombre («Finanzas» recibe un billete,
-  «Fotos» una cámara), o el que tú elijas. Los archivos muestran su icono de Windows, y los sitios web el suyo.
+  «Fotos» una cámara), o el que tú elijas. Los archivos muestran su icono de Windows, cada programa y cada acceso
+  directo el suyo propio, y los sitios web el suyo.
 - **Siete temas**, cada uno en claro y oscuro, o siguiendo a Windows. Toda la ventana se puede ampliar, del 100 %
   al 150 %, en los ajustes.
 - **Nueve idiomas**: inglés, francés, alemán, español, italiano, neerlandés, polaco y portugués de Brasil y de Portugal.

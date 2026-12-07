@@ -155,13 +155,15 @@ internal sealed class Composition : IDisposable
         _explorer = new ExplorerController();
         _fileDialog = new FileDialogNavigator();
         _browserReader = new BrowserAddressReader();
-        _fileTypeIcons = new FileTypeIcons();
+        _fileTypeIcons = new FileTypeIcons(DebugLog.Info);
         var favicons = CreateFavicons();
 
-        // One source for the Windows generation: the one that decides on tabs is the one the system reports.
+        // One source for the Windows generation: the one that decides on tabs is the one the system reports. One resolver
+        // too: the file whose own icon a program or a shortcut shows is the one a click opens.
         var shell = new ShellLauncher();
+        var paths = new PathResolver();
         var activation = new ActivationService(
-            _explorer, _fileDialog, shell, new PathResolver(), _system.Generation, LogActivationProblem);
+            _explorer, _fileDialog, shell, paths, _system.Generation, LogActivationProblem);
 
         var wizardCompleted = false;
         if (!config.Settings.FirstRunCompleted)
@@ -227,7 +229,7 @@ internal sealed class Composition : IDisposable
 
         // Built once, for the whole life of the process.
         _window = new MainWindow(_main, texts, _appearance, _settings);
-        _window.View.Icons = new ItemIcons(_fileTypeIcons);
+        _window.View.Icons = new ItemIcons(_fileTypeIcons, paths);
         _window.View.Shell = shell;
         _controller.Attach(_window, _main);
 

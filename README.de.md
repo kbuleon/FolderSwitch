@@ -76,15 +76,15 @@ Die Einstellungen, mit sieben Designs in Hell und Dunkel:
 - **Eine Übersicht, die Sie per Drag and drop anordnen.** Registerkarten, Spalten, farbige Gruppen, die sich einklappen
   lassen, und darin Ordner, Dateien, Webseiten, spezielle Windows-Ordner (Desktop, Dokumente, Dieser PC …) und
   Trennlinien. Spalten behalten die Breite, die Sie ihnen geben: Im Modus „Bearbeiten“ bringt ein Klick alle auf
-  dieselbe Breite, ein anderer gibt jeder ihre eigene Farbe. Der graue Pfad neben jedem Namen lässt sich
-  ausblenden. Jede Änderung wird sofort gespeichert.
+  dieselbe Breite, ein anderer gibt jeder ihre eigene Farbe. Der graue Pfad neben jedem Namen lässt sich ausblenden.
+  Jede Änderung wird sofort gespeichert.
 - **Fügen Sie Dinge dort hinzu, wo Sie gerade sind.** Im Datei-Explorer oder in einem Dateidialog fügt „Aktueller
   Ordner“ den Ordner, in dem Sie sich befinden, mit einem Klick hinzu, und die Dateiauswahl öffnet sich dort; im
   Datei-Explorer fügt „Ausgewählte Datei“ die markierte Datei hinzu. In Firefox, Chrome oder Edge fügt „Aktuelle URL“
   die Seite hinzu, die Sie gerade lesen.
 - **Symbole, die etwas sagen.** Registerkarten und Gruppen erhalten aus ihrem Namen ein Emoji („Finanzen“ bekommt eine
-  Banknote, „Fotos“ eine Kamera) oder das, das Sie auswählen. Dateien zeigen ihr Windows-Symbol und Webseiten ihr
-  eigenes.
+  Banknote, „Fotos“ eine Kamera) oder das, das Sie auswählen. Dateien zeigen ihr Windows-Symbol, Programme und
+  Verknüpfungen ihr jeweils eigenes und Webseiten ihr eigenes.
 - **Sieben Designs**, jedes in Hell und Dunkel oder passend zu Windows. Das ganze Fenster lässt sich in den
   Einstellungen vergrößern, von 100 % bis 150 %.
 - **Neun Sprachen**: Englisch, Französisch, Deutsch, Spanisch, Italienisch, Niederländisch, Polnisch sowie Portugiesisch

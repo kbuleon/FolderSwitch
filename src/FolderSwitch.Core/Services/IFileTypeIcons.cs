@@ -17,7 +17,10 @@ public enum IconSize
     Large,
 }
 
-/// <summary>The icons Windows associates with file types.</summary>
+/// <summary>
+/// The icons Windows shows for files: the icon it associates with a file type, and the icon a given file gives itself
+/// (a program's, a shortcut's).
+/// </summary>
 public interface IFileTypeIcons
 {
     /// <summary>
@@ -27,4 +30,15 @@ public interface IFileTypeIcons
     /// whatever its case, and size.
     /// </summary>
     IconPixels? IconFor(string extension, IconSize size);
+
+    /// <summary>
+    /// The icon of <paramref name="size"/> Windows shows for the file at <paramref name="path"/> (a full path, its
+    /// environment variables expanded): a program's own icon, a shortcut's chosen icon or its target's, without the
+    /// shortcut arrow. The file is read, within a bounded wait. <c>null</c> when there is no icon to give (a missing
+    /// file, a failure, a timeout, an unusable size) or when the file is not read: its path is not fully qualified
+    /// (<c>C:app.exe</c>) or is on neither a UNC share nor a drive, a read on its network share or drive timed out before
+    /// (<see cref="UnreachableRoots"/>), or too many reads that hung are still running. Never throws. One answer per
+    /// path, whatever its case, and size.
+    /// </summary>
+    IconPixels? IconOfFile(string path, IconSize size);
 }

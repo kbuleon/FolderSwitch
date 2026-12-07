@@ -76,13 +76,14 @@ De instellingen, met zeven thema's in licht en donker:
 - **Een bord dat u indeelt met slepen en neerzetten.** Tabbladen, kolommen, gekleurde groepen die u kunt inklappen, en
   daarin mappen, bestanden, websites, speciale Windows-mappen (Bureaublad, Documenten, Deze pc…) en scheidingslijnen.
   Kolommen houden de breedte die u ze geeft: in de modus Bewerken maakt één klik ze allemaal even breed en geeft een
-  andere klik elke kolom een eigen kleur. Het grijze pad naast elke naam kan worden
-  verborgen. Elke wijziging wordt meteen opgeslagen.
+  andere klik elke kolom een eigen kleur. Het grijze pad naast elke naam kan worden verborgen. Elke wijziging wordt
+  meteen opgeslagen.
 - **Voeg dingen toe waar u bent.** Vanuit Verkenner of een bestandsdialoogvenster voegt ‘Huidige map’ met één klik de
   map toe waarin u zich bevindt, en de bestandskiezer opent daar; vanuit Verkenner voegt ‘Geselecteerd bestand’ het
   geselecteerde bestand toe. Vanuit Firefox, Chrome of Edge voegt ‘Huidige URL’ de pagina toe die u leest.
 - **Pictogrammen die spreken.** Tabbladen en groepen krijgen een emoji op basis van hun naam (‘Financiën’ krijgt een
-  bankbiljet, ‘Foto's’ een camera), of die u zelf kiest. Bestanden tonen hun Windows-pictogram en websites hun eigen.
+  bankbiljet, ‘Foto's’ een camera), of die u zelf kiest. Bestanden tonen hun Windows-pictogram, programma's en
+  snelkoppelingen elk hun eigen pictogram, en websites hun eigen.
 - **Zeven thema's**, elk in licht en donker, of in de stijl van Windows. Het hele venster kan in de instellingen
   worden vergroot, van 100% tot 150%.
 - **Negen talen**: Engels, Frans, Duits, Spaans, Italiaans, Nederlands, Pools en Portugees van Brazilië en van

@@ -10,15 +10,17 @@ using System.Windows.Media.Imaging;
 using FolderSwitch.App.Diagnostics;
 using FolderSwitch.App.Views.Layout;
 using FolderSwitch.Core.Layout;
+using FolderSwitch.Core.Model;
 using FolderSwitch.Core.Services;
 
 namespace FolderSwitch.App.Views;
 
 /// <summary>
 /// The pictures of the items that do not come from the application: the icon Windows gives a file type
-/// (<see cref="IFileTypeIcons"/>) and the icon a site gave itself (its favicon, a file of the cache). Both are made off
-/// the UI thread, frozen, and kept for the life of the process: one per extension and size of the shell's icon, one per
-/// favicon file. A picture that cannot be made is <c>null</c>, kept as well: the item keeps its drawn icon.
+/// (<see cref="IFileTypeIcons"/>), the icon a program or a shortcut gives itself, and the icon a site gave itself (its
+/// favicon, a file of the cache). They are made off the UI thread, frozen, and kept for the life of the process: one per
+/// extension and size of the shell's icon, one per file and size of a program's or a shortcut's, one per favicon file.
+/// A picture that cannot be made is <c>null</c>, kept as well: the item keeps its type's icon, or its drawn icon.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -27,7 +29,8 @@ namespace FolderSwitch.App.Views;
 /// <para>
 /// The shell is asked for one extension at a time: <see cref="IFileTypeIcons"/> waits a bounded time for each answer,
 /// the wait in its queue included, and keeps a timeout as its answer, so that asking for many at once could make a slow
-/// one fail for the whole session.
+/// one fail for the whole session. Programs and shortcuts are read one at a time as well, apart from the extensions: a
+/// file on a location that does not answer holds up the other files for one wait, never the icons of the types.
 /// </para>
 /// <para>
 /// A favicon that cannot be decoded stays undecoded for the session: the cache writes its files under a temporary
@@ -44,12 +47,26 @@ internal sealed class ItemIcons
     private const int FaviconPixels = 32;
 
     private readonly IFileTypeIcons? _fileTypes;
+    private readonly IPathResolver? _paths;
     private readonly SemaphoreSlim _shell = new(1, 1);
+    private readonly SemaphoreSlim _files = new(1, 1);
     private readonly Dictionary<(string Extension, IconSize Size), Task<ImageSource?>> _types = new();
+    private readonly Dictionary<(string Path, IconSize Size), Task<ImageSource?>> _owns = new();
     private readonly Dictionary<string, Task<ImageSource?>> _favicons = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <param name="fileTypes">Where the icons of the file types come from; <c>null</c>: every file keeps its drawn icon.</param>
-    public ItemIcons(IFileTypeIcons? fileTypes) => _fileTypes = fileTypes;
+    /// <param name="fileTypes">
+    /// Where the icons of the file types, and of programs and shortcuts, come from; <c>null</c>: every file keeps its drawn
+    /// icon.
+    /// </param>
+    /// <param name="paths">
+    /// How an item's path is resolved for opening it, which gives the file whose own icon is read; <c>null</c>: programs
+    /// and shortcuts keep the icon of their type.
+    /// </param>
+    public ItemIcons(IFileTypeIcons? fileTypes, IPathResolver? paths = null)
+    {
+        _fileTypes = fileTypes;
+        _paths = paths;
+    }
 
     /// <summary>
     /// The icon of <paramref name="size"/> of the files of <paramref name="extension"/> (<c>.xlsx</c>, with its dot);
@@ -72,6 +89,28 @@ internal sealed class ItemIcons
         return task;
     }
 
+    /// <summary>
+    /// The icon of <paramref name="size"/> that the program or shortcut at <paramref name="path"/> (as stored on its item:
+    /// resolved here as for opening it) gives itself; <c>null</c> when there is none, the file not read included: the item
+    /// keeps the icon of its type.
+    /// </summary>
+    public Task<ImageSource?> OwnIconAsync(string path, IconSize size)
+    {
+        if (_fileTypes is not { } fileTypes || _paths is not { } paths)
+        {
+            return Task.FromResult<ImageSource?>(null);
+        }
+
+        var key = (path.ToLowerInvariant(), size);
+        if (!_owns.TryGetValue(key, out var task))
+        {
+            task = Task.Run(() => ReadOwnIconAsync(fileTypes, paths, path, size));
+            _owns.Add(key, task);
+        }
+
+        return task;
+    }
+
     /// <summary>The favicon kept in the file <paramref name="path"/>; <c>null</c> when it cannot be read or decoded.</summary>
     public Task<ImageSource?> FaviconAsync(string path)
     {
@@ -86,7 +125,22 @@ internal sealed class ItemIcons
 
     /// <summary>The snapshots: waits for every picture asked for so far, at most <paramref name="timeout"/>.</summary>
     internal void WaitForPending(TimeSpan timeout) =>
-        Task.WhenAll(_types.Values.Concat(_favicons.Values)).Wait(timeout);
+        Task.WhenAll(_types.Values.Concat(_owns.Values).Concat(_favicons.Values)).Wait(timeout);
+
+    /// <summary>
+    /// The picture an item shows from those made so far: a program's or a shortcut's own icon once it is there, else the
+    /// other picture (the icon of its type, a favicon) once it is there, else none (the drawn icon). A file whose own icon
+    /// cannot be made keeps the icon of its type. Never waits.
+    /// </summary>
+    internal static ImageSource? Choose(Task<ImageSource?>? own, Task<ImageSource?>? other)
+    {
+        if (own is not null && own.IsCompletedSuccessfully && own.Result is { } picture)
+        {
+            return picture;
+        }
+
+        return other is not null && other.IsCompletedSuccessfully ? other.Result : null;
+    }
 
     private async Task<ImageSource?> ReadTypeIconAsync(IFileTypeIcons fileTypes, string extension, IconSize size)
     {
@@ -103,6 +157,25 @@ internal sealed class ItemIcons
         finally
         {
             _shell.Release();
+        }
+    }
+
+    private async Task<ImageSource?> ReadOwnIconAsync(IFileTypeIcons fileTypes, IPathResolver paths, string path, IconSize size)
+    {
+        await _files.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            var file = paths.Resolve(new Item { Kind = ItemKind.File, Path = path });
+            return file is null ? null : ToBitmap(fileTypes.IconOfFile(file, size));
+        }
+        catch (Exception e) when (!ExceptionPolicy.IsCritical(e))
+        {
+            DebugLog.Warn($"The icon of the file {Path.GetFileName(path)} could not be made", e);
+            return null;
+        }
+        finally
+        {
+            _files.Release();
         }
     }
 
@@ -147,9 +220,10 @@ internal sealed class ItemIcons
 
 /// <summary>
 /// The picture of an item that is not drawn by the application (<see cref="ItemIcons"/>, found through the
-/// <see cref="MainView"/> it is in): a file's type icon (<see cref="Extension"/>), a site's favicon
-/// (<see cref="FaviconPath"/>, first when both are set). Empty, <see cref="HasPicture"/> false, for anything else, until
-/// the picture arrives, and when there is none: the item's drawn icon shows in its place (see <see cref="ItemView"/>).
+/// <see cref="MainView"/> it is in): a file's type icon (<see cref="Extension"/>), replaced by a program's or a
+/// shortcut's own icon (<see cref="OwnIconPath"/>) once it is made, a site's favicon (<see cref="FaviconPath"/>, first
+/// when it is set). Empty, <see cref="HasPicture"/> false, for anything else, until the picture arrives, and when there
+/// is none: the item's drawn icon shows in its place (see <see cref="ItemView"/>).
 /// </summary>
 /// <remarks>
 /// A file's icon is the shell's small one at 100 %; above it (<see cref="WindowZoom"/>), the large one, drawn smoothly
@@ -159,6 +233,9 @@ public sealed class ItemIcon : Image
 {
     public static readonly DependencyProperty ExtensionProperty = DependencyProperty.Register(
         nameof(Extension), typeof(string), typeof(ItemIcon), new PropertyMetadata(null, OnSourceChanged));
+
+    public static readonly DependencyProperty OwnIconPathProperty = DependencyProperty.Register(
+        nameof(OwnIconPath), typeof(string), typeof(ItemIcon), new PropertyMetadata(null, OnSourceChanged));
 
     public static readonly DependencyProperty FaviconPathProperty = DependencyProperty.Register(
         nameof(FaviconPath), typeof(string), typeof(ItemIcon), new PropertyMetadata(null, OnSourceChanged));
@@ -189,6 +266,13 @@ public sealed class ItemIcon : Image
         set => SetValue(ExtensionProperty, value);
     }
 
+    /// <summary>The path of a program or a shortcut, as stored on its item, whose own icon is shown; <c>null</c> for anything else.</summary>
+    public string? OwnIconPath
+    {
+        get => (string?)GetValue(OwnIconPathProperty);
+        set => SetValue(OwnIconPathProperty, value);
+    }
+
     /// <summary>The file of a site's favicon in the cache; <c>null</c> when there is none.</summary>
     public string? FaviconPath
     {
@@ -209,25 +293,47 @@ public sealed class ItemIcon : Image
     {
         var request = ++_request;
         var icons = MainView.Of(this)?.Icons;
-        var task = icons is null ? null
-            : FaviconPath is { Length: > 0 } path ? icons.FaviconAsync(path)
-            : Extension is { Length: > 0 } extension ? icons.TypeIconAsync(extension, ZoomLevels.IconSizeAt(WindowZoom.GetZoom(this)))
-            : null;
-
-        if (task is null || task.IsCompleted)
+        Task<ImageSource?>? own = null;
+        Task<ImageSource?>? picture = null;
+        if (icons is not null)
         {
-            Show(task?.Result);
+            if (FaviconPath is { Length: > 0 } path)
+            {
+                picture = icons.FaviconAsync(path);
+            }
+            else if (Extension is { Length: > 0 } extension)
+            {
+                var size = ZoomLevels.IconSizeAt(WindowZoom.GetZoom(this));
+                picture = icons.TypeIconAsync(extension, size);
+                own = OwnIconPath is { Length: > 0 } file ? icons.OwnIconAsync(file, size) : null;
+            }
+        }
+
+        // Better as each picture still to make is made, unless another one was asked for since; then what is made so far
+        // (the drawn icon while nothing is). In that order: a picture made between the two is shown by the second, one
+        // made after it by the first, so that none is missed.
+        ShowWhenMade(request, own, own, picture);
+        ShowWhenMade(request, picture, own, picture);
+        Show(ItemIcons.Choose(own, picture));
+    }
+
+    /// <summary>
+    /// Once <paramref name="pending"/> is made, shows the best of <paramref name="own"/> and <paramref name="picture"/>,
+    /// unless a newer request came. Nothing for a task already made: the caller shows it.
+    /// </summary>
+    private void ShowWhenMade(int request, Task<ImageSource?>? pending, Task<ImageSource?>? own, Task<ImageSource?>? picture)
+    {
+        if (pending is null || pending.IsCompleted)
+        {
             return;
         }
 
-        // The drawn icon meanwhile; the picture once it is made, unless another one was asked for since.
-        Show(null);
-        task.ContinueWith(
-            done => Dispatcher.BeginInvoke(() =>
+        pending.ContinueWith(
+            _ => Dispatcher.BeginInvoke(() =>
             {
                 if (request == _request)
                 {
-                    Show(done.Result);
+                    Show(ItemIcons.Choose(own, picture));
                 }
             }),
             CancellationToken.None,

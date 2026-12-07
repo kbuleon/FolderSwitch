@@ -76,14 +76,15 @@ As configurações, com sete temas em claro e escuro:
 - **Um quadro que você organiza com arrastar e soltar.** Guias, colunas, grupos coloridos que podem ser recolhidos e,
   dentro deles, pastas, arquivos, sites, pastas especiais do Windows (Área de Trabalho, Documentos, Este Computador…) e
   separadores. As colunas mantêm a largura que você der a elas: no modo Editar, um clique deixa todas com a mesma
-  largura, outro dá a cada uma a sua cor. O caminho em cinza ao lado de cada nome pode
-  ser ocultado. Cada alteração é salva na hora.
+  largura, outro dá a cada uma a sua cor. O caminho em cinza ao lado de cada nome pode ser ocultado. Cada alteração é
+  salva na hora.
 - **Adicione coisas onde você está.** No Explorador de Arquivos ou em uma caixa de diálogo de arquivos, “Pasta atual”
   adiciona a pasta em que você está, com um clique, e o seletor de arquivos abre nela; no Explorador de Arquivos,
   “Arquivo selecionado” adiciona o arquivo selecionado. No Firefox, no Chrome ou no Edge, “URL atual” adiciona a
   página que você está lendo.
 - **Ícones que falam.** Guias e grupos ganham um emoji a partir do nome (“Finanças” ganha uma nota de dinheiro, “Fotos”
-  uma câmera), ou o que você escolher. Os arquivos mostram o ícone deles no Windows, e os sites, o seu próprio.
+  uma câmera), ou o que você escolher. Os arquivos mostram o ícone deles no Windows (programas e atalhos, o ícone
+  próprio de cada um), e os sites, o seu próprio.
 - **Sete temas**, cada um em claro e escuro, ou acompanhando o Windows. A janela inteira pode ser ampliada, de
   100% a 150%, nas configurações.
 - **Nove idiomas**: inglês, francês, alemão, espanhol, italiano, holandês, polonês e português do Brasil e de Portugal.

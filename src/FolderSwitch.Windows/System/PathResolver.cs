@@ -229,9 +229,9 @@ public sealed class PathResolver : IPathResolver
 
     /// <summary>
     /// <c>\\server\share</c> for a path on a UNC share, <c>null</c> for any other path (a device path to
-    /// a drive, <c>\\?\C:\...</c>, included).
+    /// a drive, <c>\\?\C:\...</c>, included). Also the share of a file whose icon is read (<see cref="Shell.FileTypeIcons"/>).
     /// </summary>
-    private static string? UncShareOf(string path)
+    internal static string? UncShareOf(string path)
     {
         var normalized = path.Replace('/', '\\');
         if (!normalized.StartsWith(@"\\", StringComparison.Ordinal))
@@ -250,15 +250,18 @@ public sealed class PathResolver : IPathResolver
     }
 
     /// <summary><c>H:</c> for a path on drive H (<c>H:\...</c>, <c>h:</c>), <c>null</c> for any other path.</summary>
-    private static string? DriveOf(string path) =>
+    internal static string? DriveOf(string path) =>
         path.Length >= 2 && char.IsAsciiLetter(path[0]) && path[1] == ':'
             ? char.ToUpperInvariant(path[0]) + ":"
             : null;
 
     private static bool Probe(string path) => Directory.Exists(path) || File.Exists(path);
 
-    /// <summary>Whether the drive of <paramref name="root"/> (<c>H:\</c>) is a network drive. On the check's thread.</summary>
-    private static bool IsRemoteDrive(string root) => PInvoke.GetDriveType(root) == DriveTypeRemote;
+    /// <summary>
+    /// Whether the drive of <paramref name="root"/> (<c>H:\</c>) is a network drive. On the check's thread (on the thread
+    /// of the file icons, for <see cref="Shell.FileTypeIcons"/>).
+    /// </summary>
+    internal static bool IsRemoteDrive(string root) => PInvoke.GetDriveType(root) == DriveTypeRemote;
 
     /// <summary>Under the gate: a check overran and goes on in the background.</summary>
     private void AddAbandoned(string? share)

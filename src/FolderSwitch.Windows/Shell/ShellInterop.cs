@@ -490,12 +490,26 @@ internal static class ShellNative
     /// <summary><c>SHGFI_USEFILEATTRIBUTES</c>: the name is only an extension to look up: the file is not touched.</summary>
     public const uint ShgfiUseFileAttributes = 0x00000010;
 
+    /// <summary>
+    /// <c>SHGFI_SYSICONINDEX</c>: the index of the file's icon in the system image list is returned in
+    /// <see cref="ShFileInfo.iIcon"/>, and the list itself (small or large, as <see cref="ShgfiSmallIcon"/> says) as the
+    /// result; the list belongs to the shell.
+    /// </summary>
+    public const uint ShgfiSysIconIndex = 0x00004000;
+
     /// <summary><c>FILE_ATTRIBUTE_NORMAL</c>.</summary>
     public const uint FileAttributeNormal = 0x00000080;
+
+    /// <summary><c>ILD_NORMAL</c>: the image as the list holds it, without any overlay.</summary>
+    public const uint IldNormal = 0x00000000;
 
     /// <summary>File information; with <see cref="ShgfiIcon"/> the icon is to be released with <c>DestroyIcon</c>.</summary>
     [DllImport("shell32.dll", EntryPoint = "SHGetFileInfoW", ExactSpelling = true, CharSet = CharSet.Unicode)]
     public static extern nuint SHGetFileInfo(string path, uint fileAttributes, ref ShFileInfo info, uint size, uint flags);
+
+    /// <summary>A new icon made of an image of an image list, to be released with <c>DestroyIcon</c>; 0 on failure.</summary>
+    [DllImport("comctl32.dll", ExactSpelling = true)]
+    public static extern nint ImageList_GetIcon(nint imageList, int index, uint flags);
 
     [DllImport("shell32.dll", EntryPoint = "ShellExecuteExW", ExactSpelling = true, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
