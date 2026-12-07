@@ -73,8 +73,8 @@ The settings, with seven themes in light and dark:
   folder-picker dialogs go straight to the folder you click. Ctrl + click opens it in a new Explorer tab instead (a new window on Windows 10).
 - **A board you arrange by drag and drop.** Tabs, columns, groups with a color that fold away, and in them folders,
   files, web sites, Windows special folders (Desktop, Documents, This PC…) and separators. Columns keep the width you
-  give them: in Edit mode, one click sets them all to the same width, another gives each one its own color. Every change
-  is saved at once.
+  give them: in Edit mode, one click sets them all to the same width, another gives each one its own color. The grey path next to each name can be
+  hidden. Every change is saved at once.
 - **Add things where you are.** From File Explorer or a file dialog, « Current folder » adds the folder you are in, in
   one click, and the file picker opens there; from File Explorer, « Selected file » adds the file you have selected.
   From Firefox, Chrome or Edge, « Current URL » adds the page you are reading.

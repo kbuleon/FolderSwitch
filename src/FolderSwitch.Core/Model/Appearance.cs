@@ -19,4 +19,7 @@ public sealed class Appearance
 
     /// <summary>Width given to new columns and to "equalize widths", in pixels (150 to 520, steps of 10).</summary>
     public int DefaultColumnWidth { get; set; } = ColumnWidths.Default;
+
+    /// <summary>Whether the grey text next to an item's name (its path, host or stored folder form) is shown.</summary>
+    public bool ShowItemPaths { get; set; } = true;
 }

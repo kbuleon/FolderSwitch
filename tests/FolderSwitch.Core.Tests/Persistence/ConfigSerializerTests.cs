@@ -510,6 +510,41 @@ public class ConfigSerializerTests
         Assert.Equal(310, ConfigSerializer.Deserialize(json).Appearance.DefaultColumnWidth);
     }
 
+    // ----- Show the path of items -----
+
+    [Fact]
+    public void Show_item_paths_is_on_when_absent()
+    {
+        var config = ConfigSerializer.Deserialize(OneColumnJson("\"appearance\": { }, ", "{ \"groups\": [] }"));
+
+        Assert.True(config.Appearance.ShowItemPaths);
+    }
+
+    [Fact]
+    public void Show_item_paths_off_round_trips()
+    {
+        var original = TestConfigs.Minimal();
+        original.Appearance.ShowItemPaths = false;
+
+        var json = ConfigSerializer.Serialize(original);
+
+        Assert.Contains("\"showItemPaths\": false", json);
+        Assert.Contains("\"schemaVersion\": 3", json);
+        Assert.False(ConfigSerializer.Deserialize(json).Appearance.ShowItemPaths);
+    }
+
+    [Theory]
+    [InlineData("\"yes\"")]
+    [InlineData("0")]
+    [InlineData("null")]
+    [InlineData("{ }")]
+    public void Show_item_paths_that_is_not_a_boolean_is_a_format_error(string stored)
+    {
+        var json = OneColumnJson("\"appearance\": { \"showItemPaths\": " + stored + " }, ", "{ \"groups\": [] }");
+
+        Assert.Throws<ConfigFormatException>(() => ConfigSerializer.Deserialize(json));
+    }
+
     [Theory]
     [InlineData("""{ "schemaVersion": 1, "tabs": [ { "name": "A", "columns": [] } ] }""")]
     [InlineData("""{ "schemaVersion": 1, "tabs": [ { "name": "A", "columns": [ null ] } ] }""")]

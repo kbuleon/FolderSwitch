@@ -76,7 +76,8 @@ Le impostazioni, con sette temi in chiaro e scuro:
 - **Una bacheca che disponi con il trascinamento.** Schede, colonne, gruppi colorati che si comprimono e, al loro
   interno, cartelle, file, siti web, cartelle speciali di Windows (Desktop, Documenti, Questo PC…) e separatori. Le
   colonne mantengono la larghezza che dai loro: in modalità Modifica, un clic le porta tutte alla stessa larghezza, un
-  altro dà a ciascuna il suo colore. Ogni modifica viene salvata subito.
+  altro dà a ciascuna il suo colore. Il percorso in grigio accanto a ogni nome può
+  essere nascosto. Ogni modifica viene salvata subito.
 - **Aggiungi le cose dove ti trovi.** Da Esplora file o da una finestra di dialogo dei file, «Cartella corrente»
   aggiunge la cartella in cui sei, con un clic, e il selettore di file si apre lì; da Esplora file, «File selezionato»
   aggiunge il file selezionato. Da Firefox, Chrome o Edge, «URL corrente» aggiunge la pagina che stai leggendo.

@@ -372,6 +372,40 @@ public class AppearanceViewModelTests
     }
 
     [Fact]
+    public void ShowItemPaths_is_on_by_default_and_a_change_is_raised_and_saved_once()
+    {
+        using var vm = Create();
+        var changes = RecordChanges(vm);
+
+        Assert.True(vm.ShowItemPaths);
+
+        vm.ShowItemPaths = false;
+
+        Assert.False(_config.Appearance.ShowItemPaths);
+        Assert.Contains(nameof(AppearanceViewModel.ShowItemPaths), changes);
+        Assert.Equal(1, _persistence.SaveCount);
+
+        vm.ShowItemPaths = false;
+
+        Assert.Equal(1, _persistence.SaveCount);
+    }
+
+    [Fact]
+    public void Reload_raises_ShowItemPaths()
+    {
+        using var vm = Create();
+        var changes = RecordChanges(vm);
+        var imported = new AppConfig();
+        imported.Appearance.ShowItemPaths = false;
+
+        vm.Reload(imported);
+
+        Assert.Contains(nameof(AppearanceViewModel.ShowItemPaths), changes);
+        Assert.False(vm.ShowItemPaths);
+        Assert.Equal(0, _persistence.SaveCount);
+    }
+
+    [Fact]
     public void Reload_raises_DefaultColumnWidth()
     {
         using var vm = Create();

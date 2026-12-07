@@ -36,6 +36,7 @@ public class ModelDefaultsTests
         Assert.Empty(config.Appearance.Backgrounds);
         Assert.Equal(GroupRadius.Theme, config.Appearance.Radius);
         Assert.Equal(220, config.Appearance.DefaultColumnWidth);
+        Assert.True(config.Appearance.ShowItemPaths);
     }
 
     [Fact]

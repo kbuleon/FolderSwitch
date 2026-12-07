@@ -76,7 +76,8 @@ As configurações, com sete temas em claro e escuro:
 - **Um quadro que você organiza com arrastar e soltar.** Guias, colunas, grupos coloridos que podem ser recolhidos e,
   dentro deles, pastas, arquivos, sites, pastas especiais do Windows (Área de Trabalho, Documentos, Este Computador…) e
   separadores. As colunas mantêm a largura que você der a elas: no modo Editar, um clique deixa todas com a mesma
-  largura, outro dá a cada uma a sua cor. Cada alteração é salva na hora.
+  largura, outro dá a cada uma a sua cor. O caminho em cinza ao lado de cada nome pode
+  ser ocultado. Cada alteração é salva na hora.
 - **Adicione coisas onde você está.** No Explorador de Arquivos ou em uma caixa de diálogo de arquivos, “Pasta atual”
   adiciona a pasta em que você está, com um clique, e o seletor de arquivos abre nela; no Explorador de Arquivos,
   “Arquivo selecionado” adiciona o arquivo selecionado. No Firefox, no Chrome ou no Edge, “URL atual” adiciona a

@@ -3,6 +3,11 @@ This file is maintained by the agent: one section per version, the newest first,
 
 ------
 
+## 1.14.0 — Hide the grey path of items
+<sub>2026-12-07 · FOS-0020</sub>
+
+Settings › General, « Board », has a « Show the path of items » checkbox, checked by default. Unchecked, the grey text next to the name of every item (path of a folder or file, host of a site, stored form of a special folder) is gone, in normal use and in Customize mode, and leaves no room or ellipsis behind; the tooltip still shows the full path. Applied and saved at once, and an imported configuration applies it too. New optional `showItemPaths` in `appearance` (absent means shown). Nine languages.
+
 ## 1.13.0 — Add a file from where you are
 <sub>2026-11-13 · FOS-0018</sub>
 

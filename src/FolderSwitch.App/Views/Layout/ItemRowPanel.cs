@@ -13,7 +13,8 @@ namespace FolderSwitch.App.Views.Layout;
 /// <remarks>
 /// <para>
 /// The name comes first: it gets all the width it needs, then the secondary text gets what is left, and is hidden
-/// when that is less than <see cref="MinSecondaryWidth"/> (a lone ellipsis says nothing; the path is in the tooltip).
+/// when that is less than <see cref="MinSecondaryWidth"/> (a lone ellipsis says nothing; the path is in the tooltip),
+/// or when it is collapsed.
 /// When the row is short of room for the name too, the name is given what there is and ellipsized by its
 /// <c>TextBlock</c>.
 /// </para>
@@ -119,6 +120,7 @@ public sealed class ItemRowPanel : Panel
         var rest = Math.Max(0, width - iconWidth - Spacing);
         _nameWidth = Math.Min(naturalName, rest);
         var left = rest - _nameWidth - Spacing;
-        _secondaryWidth = Secondary is not null && left >= MinSecondaryWidth ? left : 0;
+        // A collapsed secondary text (the user chose not to show paths) takes no room and leaves no ellipsis behind.
+        _secondaryWidth = Secondary is { Visibility: not Visibility.Collapsed } && left >= MinSecondaryWidth ? left : 0;
     }
 }

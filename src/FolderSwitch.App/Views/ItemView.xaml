@@ -69,7 +69,18 @@
                 <TextBlock Text="{Binding SecondaryText}"
                            FontSize="11.5"
                            Foreground="{DynamicResource Fs.Group.ItemMuted}"
-                           TextTrimming="CharacterEllipsis" />
+                           TextTrimming="CharacterEllipsis">
+                    <!-- Collapsed when the user hides the paths (Settings › General), in Customize mode too; the tooltip keeps it. -->
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Appearance.ShowItemPaths, RelativeSource={RelativeSource AncestorType=local:MainView}}" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
             </layout:ItemRowPanel>
 
             <!-- A separator: the line, across the row, with 10 DIPs of room in Customize mode (the hit area). Shown to

@@ -76,7 +76,8 @@ Ustawienia, z siedmioma motywami w wersji jasnej i ciemnej:
 - **Tablica, którą układasz przeciąganiem.** Karty, kolumny, kolorowe grupy, które można zwijać, a w nich foldery,
   pliki, strony internetowe, foldery specjalne systemu Windows (Pulpit, Dokumenty, Ten komputer…) i separatory. Kolumny
   zachowują szerokość, którą im nadasz: w trybie Edytuj jedno kliknięcie wyrównuje ich szerokość, a drugie nadaje każdej
-  własny kolor. Każda zmiana jest zapisywana od razu.
+  własny kolor. Szarą ścieżkę obok każdej nazwy można
+  ukryć. Każda zmiana jest zapisywana od razu.
 - **Dodawaj rzeczy tam, gdzie jesteś.** W Eksploratorze plików lub oknie dialogowym plików „Bieżący folder” dodaje
   folder, w którym się znajdujesz, jednym kliknięciem, a selektor plików otwiera się w nim; w Eksploratorze plików
   „Zaznaczony plik” dodaje zaznaczony plik. W Firefoksie, Chrome lub Edge „Bieżący URL” dodaje stronę, którą czytasz.

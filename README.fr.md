@@ -76,7 +76,8 @@ Les paramètres, avec sept thèmes en clair et en sombre :
 - **Un tableau que vous organisez par glisser-déposer.** Des onglets, des colonnes, des groupes colorés et repliables,
   et dedans des dossiers, des fichiers, des sites web, des dossiers spéciaux de Windows (Bureau, Documents, Ce PC…) et
   des séparateurs. Les colonnes gardent la largeur que vous leur donnez : en mode Modifier, un clic leur donne à toutes
-  la même largeur, un autre une couleur à chacune. Chaque modification est enregistrée immédiatement.
+  la même largeur, un autre une couleur à chacune. Le chemin en gris à côté de chaque nom peut
+  être masqué. Chaque modification est enregistrée immédiatement.
 - **Ajoutez les choses là où vous êtes.** Depuis l'Explorateur de fichiers ou une boîte de dialogue de fichier, «
   Dossier courant » ajoute le dossier dans lequel vous vous trouvez, en un clic, et le sélecteur de fichier s'y ouvre
   ; depuis l'Explorateur, « Fichier sélectionné » ajoute le fichier sélectionné. Depuis Firefox, Chrome ou Edge, « URL

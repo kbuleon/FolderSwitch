@@ -138,6 +138,9 @@
                                     AutomationProperties.Name="+" />
                         </StackPanel>
                     </Grid>
+                    <CheckBox Style="{StaticResource Fs.CheckBox}" Margin="0,12,0,0" IsChecked="{Binding Appearance.ShowItemPaths, ElementName=Root, Mode=TwoWay}">
+                        <TextBlock Text="{Binding Texts[Settings.ShowItemPaths], ElementName=Root}" TextWrapping="Wrap" />
+                    </CheckBox>
 
                     <TextBlock Style="{StaticResource Fs.MenuLabel}" Margin="0,20,0,5" Text="{Binding Texts[Settings.UpdatesSection], ElementName=Root, Converter={StaticResource Fs.UpperCase}}" />
                     <TextBlock Margin="0,0,0,8" FontSize="12.2" Foreground="{DynamicResource Fs.MenuMuted}">

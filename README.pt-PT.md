@@ -76,7 +76,8 @@ As definições, com sete temas em claro e escuro:
 - **Um painel que organiza com arrastar e largar.** Separadores, colunas, grupos coloridos que se podem recolher e,
   dentro deles, pastas, ficheiros, sites, pastas especiais do Windows (Ambiente de trabalho, Documentos, Este PC…) e
   linhas de separação. As colunas mantêm a largura que lhes der: no modo Editar, um clique dá-lhes a todas a mesma
-  largura, outro dá a cada uma a sua cor. Cada alteração é guardada de imediato.
+  largura, outro dá a cada uma a sua cor. O caminho a cinzento ao lado de cada nome pode
+  ser ocultado. Cada alteração é guardada de imediato.
 - **Adicione coisas onde estiver.** No Explorador de Ficheiros ou numa caixa de diálogo de ficheiros, “Pasta atual”
   adiciona a pasta em que se encontra, com um clique, e o seletor de ficheiros abre nela; no Explorador de Ficheiros,
   “Ficheiro selecionado” adiciona o ficheiro selecionado. No Firefox, no Chrome ou no Edge, “URL atual” adiciona a

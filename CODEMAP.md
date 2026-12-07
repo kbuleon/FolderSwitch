@@ -39,7 +39,7 @@ The domain, with no dependency on Windows, WPF or packages.
 
 - `AppConfig` — root: schema version, settings, appearance, tabs.
 - `Settings` — language, shortcut, start with Windows, automatic update check, first-run flag, active tab id.
-- `Appearance` — mode, theme key, background per `theme:variant`, group corner radius, default column width (220).
+- `Appearance` — mode, theme key, background per `theme:variant`, group corner radius, default column width (220), whether item paths are shown (on).
 - `Tab`, `Column`, `Group`, `Item` — the board tree; ids are GUIDs; a column always has a width once loaded (absent or `null` only in files of versions before 1.12.0); an item has a path, a special-folder key or a web address (`url`), or is a separator (a kind with no name, path or address); a tab and a group have an emoji `Icon` and `IconChosen` (chosen by hand, or automatic).
 - `Hotkey` — modifiers plus an optional virtual key (none: modifier-only).
 - `KeyModifiers` — flags Ctrl, Alt, Shift, Win.
@@ -179,7 +179,7 @@ View models and the UI-facing ports. Depends on Core and CommunityToolkit.Mvvm.
 - `RenamableViewModel` — base of the three nameable objects (tab, group, item).
 - `InsertionSlot` — converts a drop slot into the index the model expects.
 - `SpecialFolderState` — one entry of the Add menu's special folders (name, already present).
-- `AppearanceViewModel` — mode, theme, background, corners, default column width; resolves the effective variant (live Windows mode) and raises `AppearanceChanged`.
+- `AppearanceViewModel` — mode, theme, background, corners, default column width, whether item paths are shown; resolves the effective variant (live Windows mode) and raises `AppearanceChanged`.
 - `AppearanceChangedEventArgs` — the new tokens and radius.
 - `SettingsViewModel` — language, shortcut, start with Windows, export, import (`ConfigReplaced`), update check, automatic update check (`CheckForUpdatesAutomatically`, `AutomaticUpdatesChanged`).
 - `LanguageOption` — a selectable language.
@@ -297,7 +297,7 @@ The shell and composition root.
 - `ColumnResizeGrip` — drag a column's width, double-click for the default width.
 - `AppearanceMenu` — the settings' Appearance page: mode, theme tiles, backgrounds, corners (with `ThemeTile`, `ModeChoice`, `BackgroundSwatch`, `RadiusChoice`).
 - `ThemePreview` — a theme's thumbnail drawn with the real catalog colours.
-- `SettingsView` — the settings window: categories (`SettingsPage`, `SettingsPageChoice`) and their pages (General: language, autostart, the default column width, updates and the automatic check, version; Shortcut; Appearance; Configuration: import/export).
+- `SettingsView` — the settings window: categories (`SettingsPage`, `SettingsPageChoice`) and their pages (General: language, autostart, the default column width and the item-paths checkbox, updates and the automatic check, version; Shortcut; Appearance; Configuration: import/export).
 - `AboutView` — the About window: icon, name, version, description; the legal notices (copyright, license, no warranty) with links that open `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt` next to the executable.
 - `AddMenu` — the « Add ▾ » menu of a group: current folder or URL, file from current folder, selected file, folder, special folders, file, URL, separator, footer (with the `SpecialFolderEntry` record).
 - `UrlPromptView` — the content of the web address prompt (shown in a `PromptWindow`).
@@ -323,7 +323,7 @@ The shell and composition root.
 - `Layout/ColumnWidthPresenter` — gives a column's content the column's width (its stored width, or the grip's preview while it is dragged).
 - `Layout/TabBoardsPanel` — holds every tab's board: as wide as the widest, as tall as the one shown.
 - `Layout/CollapsibleBox` — collapses its content to no height.
-- `Layout/ItemRowPanel` — icon, name, then path that yields room to the name.
+- `Layout/ItemRowPanel` — icon, name, then path that yields room to the name (and takes none when collapsed).
 - `Layout/TitleRowPanel` — the left of the title bar: its last child (Ko-fi's button) never widens the window and is left out when it does not fit.
 - `Layout/TextRoom` — one device pixel of room for ellipsized text at fractional scales.
 - `Layout/RoundedClip`, `Layout/SpacingPanel` — rounded clipping; spaced stack panel.
@@ -391,6 +391,7 @@ xUnit, the App's own decisions; no window shown, temporary folders only, run one
 - `ConfigPersistenceTests` — read-only session, failures reported once until a save succeeds.
 - `UpdateFeedTests` — the feed address rule (only a GitHub repository address; the source it builds).
 - `EmojiGlyphsTests` — what the machine's emoji font is said to draw (the font's character map).
+- `ItemRowPanelTests` — a collapsed path takes no room in the item's row (STA thread, no window).
 - `TitleRowPanelTests` — the title bar's last child: never asked for, shown when it fits whole (laid out on an STA thread, no window).
 - `MainViewBindingTests` — the Edit-mode « equalize » button's tooltip and accessible name show the default column width and follow it (a real `MainView` on an STA thread, no window).
 - `Support/` — `FakeTime`, `TempDirectory`, the assembly's no-parallelization setting.
